@@ -74,8 +74,8 @@
   - `persona/chat.md`：852 行 / 14093 字符；
   - `persona/work.md`：666 行 / 10908 字符；
   - `--check` 与源逐字一致。
-- 内置 base 快照：`modes/base/standard.plugins.json`（22 行）、`cordis.plugins.json`（23 行），
-  来自 `app.asar:/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/*.patch.yml`，`dshVersion = 0.2.1-rc.2`；
+- 内置 base 快照：`modes/base/standard.plugins.json`（24 行）、`cordis.plugins.json`（23 行），
+  来自 `app.asar:/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/*.patch.yml`，`dshVersion = 0.3.0-rc.1`；
   `!!js` 表达式保存为 `{"$js": "..."}`。2026-11-06 适配 DSH `0.2.2-rc.1`：移除已删除的
   `list-agents` 子路径行。
 - 构建：`scripts/build.mjs` 生成 `cordis.patch.yml`（54 KB，2 个预设声明）；

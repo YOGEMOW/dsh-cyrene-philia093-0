@@ -52,7 +52,7 @@
 
 ## 三、把我装进 DSH（需要一点动手）
 
-要求：DSH `>= 0.2.1-rc.2`；不需要 `npm install`，这个插件没有第三方依赖。
+要求：DSH `>= 0.3.0-rc.1`；不需要 `npm install`，这个插件没有第三方依赖。
 
 > 先说重点：我和两个旧插件（`dsh-cyrene`、`dsh-cyrene-eternal-page-remembrance`）
 > 用的是同一套模式 id，**不能同时装**。装我之前，要先把它们卸掉。
@@ -208,7 +208,7 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 **[docs/TECHNICAL.md](docs/TECHNICAL.md)**，硬契约在 [docs/CONTRACT.md](docs/CONTRACT.md)。
 
 - 形态：纯 Bundle 插件，`host/index.mjs` + 生成物 `cordis.patch.yml`；无第三方运行时依赖；
-  DSH `>=0.2.1-rc.2`。
+  DSH `>=0.3.0-rc.1`。
 - 预设：`chat`（order 5，standard 基底）/ `cyrene-work`（order 6，cordis 基底），均 sealed；
   persona 之外只通过工具、`variable`、`context`、`pre-step` 注入。
 - 分层：`host/`（服务/夜梦/维护/面板/漂移）→ `runtime/`（轨道/能力总则/计划桥/工具/命令/截面镜像）
@@ -232,7 +232,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 | [docs/RECOVERY.md](docs/RECOVERY.md) | 记忆丢失恢复：本地快照 → 思源副本 → 迁移备份 |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | 装坏了/起不来：卸载、退路、自检；卸载不删记忆 |
 | [docs/BASELINE.md](docs/BASELINE.md) | 旧插件基线与逐轮实施/修复记录 |
-| [docs/RELEASE-v0.6.5.md](docs/RELEASE-v0.6.5.md) | v0.6.5 发布说明（当前） |
+| [docs/RELEASE-v0.6.6.md](docs/RELEASE-v0.6.6.md) | v0.6.6 发布说明（当前） |
+| [docs/RELEASE-v0.6.5.md](docs/RELEASE-v0.6.5.md) | v0.6.5 发布说明 |
 | [docs/RELEASE-v0.6.4.md](docs/RELEASE-v0.6.4.md) | v0.6.4 发布说明 |
 | [docs/RELEASE-v0.6.3.md](docs/RELEASE-v0.6.3.md) | v0.6.3 发布说明 |
 | [docs/RELEASE-v0.6.2.md](docs/RELEASE-v0.6.2.md) | v0.6.2 发布说明 |
@@ -258,8 +259,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 
 ## 八、版本与许可
 
-- 当前版本：**v0.6.5**（修复夜梦关闭不生效）；发布说明见
-  [docs/RELEASE-v0.6.5.md](docs/RELEASE-v0.6.5.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
+- 当前版本：**v0.6.6**（适配 DSH 0.3.0-rc.1）；发布说明见
+  [docs/RELEASE-v0.6.6.md](docs/RELEASE-v0.6.6.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
   装坏了想退：见 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)（卸载不删记忆）。
 - 已在桌面 profile 实机运行；已知边界见技术文档第 10 节。
 - MIT。人设正文整理自 [Cyrene-Agent](https://github.com/Playa-Cyrene/Cyrene-Agent)（MIT）；

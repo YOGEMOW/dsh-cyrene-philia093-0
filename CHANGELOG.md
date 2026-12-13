@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.6] — 2026-12-13
+
+- 适配 DSH `0.3.0-rc.1`：从新内置 preset 重新生成 `modes/base` 快照，补齐
+  `tool-subagent-fork` / `tool-document` / `tool-cordis`、平台禁用表达式和新的 subagent 配置；
+  要求提升为 DSH `>=0.3.0-rc.1`。
+- 验证：213 项测试通过；插件 bundle、设置 section 均 active。
+- 测试：213 项。
+
 ## [0.6.5] — 2026-11-15
 
 - 适配 DSH `0.2.2-rc.1` schedule API：`create` 的 `timing/target`、`edit` 删除/更新、

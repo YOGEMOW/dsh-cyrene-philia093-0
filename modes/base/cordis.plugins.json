@@ -1,13 +1,13 @@
 {
   "base": "cordis",
-  "dshVersion": "0.2.1-rc.2",
+  "dshVersion": "0.3.0-rc.1",
   "source": "app.asar:/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/cordis.patch.yml",
   "plugins": [
     {
       "id": "persona",
       "name": "@deepseek-ai/dsh-persona",
       "config": {
-        "prefix": "You are a coding agent powered by the {{model}} model."
+        "prefix": "You are a coding agent powered by the {{model}} model. You help the user customize DeepSeek Harness itself."
       }
     },
     {
@@ -117,7 +117,10 @@
       "config": [
         {
           "id": "tool-subagent-control",
-          "name": "@deepseek-ai/dsh-tool-subagent-control"
+          "name": "@deepseek-ai/dsh-tool-subagent-control",
+          "config": {
+            "interrupt": false
+          }
         },
         {
           "id": "tool-subagent",
@@ -125,7 +128,8 @@
           "config": {
             "provider": "spawn",
             "toolName": "subagent",
-            "modelSelectionSettings": true
+            "modelSelection": true,
+            "modelDiscovery": true
           }
         },
         {
@@ -185,7 +189,13 @@
     },
     {
       "id": "tool-skill",
-      "name": "@deepseek-ai/dsh-tool-skill"
+      "name": "@deepseek-ai/dsh-tool-skill",
+      "config": {
+        "excludedSkills": [
+          "official-plugins",
+          "personalized-pages"
+        ]
+      }
     },
     {
       "id": "present",
