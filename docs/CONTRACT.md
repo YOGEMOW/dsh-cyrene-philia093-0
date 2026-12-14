@@ -16,11 +16,11 @@
 
 | id | 显示名 | order | 档位 | 能力基座 |
 |---|---|---|---|---|
-| `chat` | 昔涟聊天模式 | 5 | sealed | 内置 `standard` |
+| `chat` | 昔涟聊天模式（覆盖 DSH 内置 `preset-chat`） | 5 | sealed | 内置 `standard` |
 | `cyrene-work` | 德谬歌工作模式 | 6 | sealed | 内置 `cordis` |
 
 - `id` **永不变**：会话日志按 preset id 恢复；改名等于让所有旧会话无法恢复。
-- Loader 行 id：`preset-cyrene-chat`、`preset-cyrene-work`（与退役插件的 `preset-chat` / `preset-cyrene-work` 不冲突，但 preset id 冲突，故必须先卸载旧插件）。
+- Loader 行 id：`preset-chat`（覆盖 DSH 内置行）、`preset-cyrene-work`；旧 `chat` 会话继续使用当前定义。
 - persona 行：`id: persona`，`config.complete: true`，`config.includeRuntimeContext: true`。
 - 昔涟运行时行：
   - `cyrene-runtime`（顶层，`dsh-cyrene-philia093-0/runtime`）：记忆轨道 + 能力总则 +

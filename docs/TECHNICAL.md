@@ -5,12 +5,12 @@
 
 ## 1. 项目是什么
 
-- 包名：`dsh-cyrene-philia093-0`，版本 `0.6.7`。
+- 包名：`dsh-cyrene-philia093-0`，版本 `0.6.8`。
 - 类型：**纯 Bundle 插件**（不含客户端构建链、无第三方运行时依赖），随 DSH `>=0.3.0-rc.1` 运行。
 - 入口：`host/index.mjs`（宿主行）＋ `cordis.patch.yml`（两个预设声明）。
 - 合并并取代：`dsh-cyrene` 0.6.3 与 `dsh-cyrene-eternal-page-remembrance` 0.5.4。
   旧插件仓库只读，不得修改。
-- **不共存**：新插件沿用预设 id `chat` / `cyrene-work`；同一 `DSH_HOME` 只能有一个昔涟记忆引擎。
+- **不共存**：新插件沿用预设 id `chat` / `cyrene-work`；`chat` 以 patch 覆盖 DSH 内置 `preset-chat` 行；同一 `DSH_HOME` 只能有一个昔涟记忆引擎。
 
 ## 2. 目录与职责
 

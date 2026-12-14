@@ -209,7 +209,7 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 
 - 形态：纯 Bundle 插件，`host/index.mjs` + 生成物 `cordis.patch.yml`；无第三方运行时依赖；
   DSH `>=0.3.0-rc.1`。
-- 预设：`chat`（order 5，standard 基底）/ `cyrene-work`（order 6，cordis 基底），均 sealed；
+- 预设：`chat`（覆盖 DSH 内置 `preset-chat` 行，order 5，standard 基底）/ `cyrene-work`（order 6，cordis 基底），均 sealed；
   persona 之外只通过工具、`variable`、`context`、`pre-step` 注入。
 - 分层：`host/`（服务/夜梦/维护/面板/漂移）→ `runtime/`（轨道/能力总则/计划桥/工具/命令/截面镜像）
   → `memory/`（存储/检索/五育/思源/恢复）→ `modes/` + `scripts/`（构建）。
@@ -232,7 +232,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 | [docs/RECOVERY.md](docs/RECOVERY.md) | 记忆丢失恢复：本地快照 → 思源副本 → 迁移备份 |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | 装坏了/起不来：卸载、退路、自检；卸载不删记忆 |
 | [docs/BASELINE.md](docs/BASELINE.md) | 旧插件基线与逐轮实施/修复记录 |
-| [docs/RELEASE-v0.6.7.md](docs/RELEASE-v0.6.7.md) | v0.6.7 发布说明（当前） |
+| [docs/RELEASE-v0.6.8.md](docs/RELEASE-v0.6.8.md) | v0.6.8 发布说明（当前） |
+| [docs/RELEASE-v0.6.7.md](docs/RELEASE-v0.6.7.md) | v0.6.7 发布说明 |
 | [docs/RELEASE-v0.6.6.md](docs/RELEASE-v0.6.6.md) | v0.6.6 发布说明 |
 | [docs/RELEASE-v0.6.5.md](docs/RELEASE-v0.6.5.md) | v0.6.5 发布说明 |
 | [docs/RELEASE-v0.6.4.md](docs/RELEASE-v0.6.4.md) | v0.6.4 发布说明 |
@@ -260,8 +261,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 
 ## 八、版本与许可
 
-- 当前版本：**v0.6.7**（修复四问锚点显示空白）；发布说明见
-  [docs/RELEASE-v0.6.7.md](docs/RELEASE-v0.6.7.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
+- 当前版本：**v0.6.8**（修复 chat 预设重复）；发布说明见
+  [docs/RELEASE-v0.6.8.md](docs/RELEASE-v0.6.8.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
   装坏了想退：见 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)（卸载不删记忆）。
 - 已在桌面 profile 实机运行；已知边界见技术文档第 10 节。
 - MIT。人设正文整理自 [Cyrene-Agent](https://github.com/Playa-Cyrene/Cyrene-Agent)（MIT）；

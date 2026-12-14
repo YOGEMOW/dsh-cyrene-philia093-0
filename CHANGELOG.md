@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.8] — 2026-12-14
+
+- 修复 DSH 0.3.0 的 `Duplicate agent preset: chat`：聊天模式改为 patch 覆盖官方
+  `preset-chat`，不再插入第二个 `config.id=chat` 预设；保留旧 `chat` 会话。
+- 测试：213 项。
+
 ## [0.6.7] — 2026-12-14
 
 - 修复设置页「四问锚点」显示大块空白：`splitVolume()` 拆走卷记录后过滤空行，不再让
