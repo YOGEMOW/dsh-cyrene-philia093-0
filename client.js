@@ -272,7 +272,8 @@ window.__ModuleLoader__.load({
         if (/^\s*卷\s*[·:：]/.test(line)) logs.push(line.trim())
         else main.push(line)
       }
-      return { main: main.join('\n').trim(), logs }
+      // 被拆走的卷记录会留下空行；面板里不能把这些空行渲染成一大块空白。
+      return { main: main.filter((line) => line.trim() !== '').join('\n').trim(), logs }
     }
 
     // ── 面板 ────────────────────────────────────────────────────────────────
