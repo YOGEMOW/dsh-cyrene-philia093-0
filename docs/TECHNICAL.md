@@ -5,7 +5,7 @@
 
 ## 1. 项目是什么
 
-- 包名：`dsh-cyrene-philia093-0`，版本 `0.6.9`。
+- 包名：`dsh-cyrene-philia093-0`，版本 `0.6.10`。
 - 类型：**纯 Bundle 插件**（不含客户端构建链、无第三方运行时依赖），随 DSH `>=0.3.0-rc.1` 运行。
 - 入口：`host/index.mjs`（宿主行）＋ `cordis.patch.yml`（两个预设声明）。
 - 合并并取代：`dsh-cyrene` 0.6.3 与 `dsh-cyrene-eternal-page-remembrance` 0.5.4。
@@ -27,7 +27,7 @@
 | `runtime/` | 预设半：轨道、能力总则、计划桥、记忆工具、命令、截面镜像 |
 | `memory/` | 记忆引擎（从一页永恒迁入）：解析/存储/检索/注入/五育/夜梦/思源/恢复 |
 | `client.js` | Client 半：设置面板、会话头徽标 |
-| `tests/` | 213 项单元/契约/迁移/恢复测试，合成数据 |
+| `tests/` | 214 项单元/契约/迁移/恢复测试，合成数据 |
 | `docs/` | 架构、契约、迁移、恢复、基线、发布说明 |
 
 ## 3. 组合与预设
@@ -138,7 +138,7 @@
 ## 8. 构建、测试与发布
 
 ```bash
-npm test              # 213 项
+npm test              # 214 项
 npm run harness:check # node --check 全部运行时代码（含 client.js）
 npm run build         # 生成 cordis.patch.yml
 npm run check         # 生成一致性
@@ -182,6 +182,8 @@ npm run migrate -- --dry-run
 6. 所有宿主/外部调用 fail-open；思源/日程不可用时不得阻塞会话。
 7. 测试只用 `tests/fixtures/` 合成数据；不提交真实用户记忆。
 8. 无第三方运行时依赖；不把 token 写进配置/日志/仓库。
+9. **预设 id 只用 `cyrene-` 命名空间，绝不覆盖 DSH 内置预设**（`standard`/`chat`/`minimal`/`ptc`/`cordis`）；构建器会拒绝冲突 id，测试也会检查生成的补丁不含对官方 `preset-chat` 的覆盖。
+10. **DSH 升级后先做兼容检查再发布**：阅读本机升级指南、重生成 base 快照、跑全量测试与 `npm run check`、确认 `plugin_manager` 中 bundle/preset 行 active，最后实际打开设置页与 `/cyrene` 命令确认。升级时只改 `cyrene-*` 预设和独立插件行，官方预设保留。
 
 ## 10. 已知边界
 

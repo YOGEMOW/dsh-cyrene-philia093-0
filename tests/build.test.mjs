@@ -45,6 +45,19 @@ test('预设定义：id / 名称 / order / base 固定，且与契约一致', as
   }
 })
 
+test('预设 id 使用 cyrene- 命名空间，不覆盖 DSH 内置预设', async () => {
+  const modes = await loadModes()
+  const reserved = new Set(['standard', 'chat', 'minimal', 'ptc', 'cordis'])
+  for (const mode of modes) {
+    assert.equal(mode.id.startsWith('cyrene-'), true, `${mode.id} 必须带 cyrene- 前缀`)
+    assert.equal(reserved.has(mode.id), false, `${mode.id} 与 DSH 内置预设冲突`)
+  }
+  const patch = await buildPatch()
+  assert.equal(patch.includes("- id: 'preset-chat'"), false, '不得覆盖官方 preset-chat')
+  assert.match(patch, /- id: 'preset-cyrene-chat'/)
+  assert.match(patch, /id: 'cyrene-chat'/)
+})
+
 test('sealed：两个预设的 persona 都是 complete:true、includeRuntimeContext:true、无 suffix', async () => {
   const modes = await loadModes()
   for (const mode of modes) {

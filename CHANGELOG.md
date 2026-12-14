@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.10] — 2026-12-14
+
+- 增加预设 id 命名空间守卫：必须以 `cyrene-` 开头，且不得与 DSH 内置预设
+  （standard/chat/minimal/ptc/cordis）冲突；构建时直接拒绝。
+- 构建测试断言生成补丁不覆盖官方 `preset-chat`、使用 `cyrene-chat`。
+- 技术文档补充 DSH 升级检查不变量；测试：214 项。
+
 ## [0.6.9] — 2026-12-14
 
 - 撤回 0.6.8 覆盖官方 `preset-chat` 的方案：官方 `chat` 预设保留；

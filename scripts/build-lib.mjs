@@ -226,6 +226,13 @@ export function renderPatch(declarations) {
 /** 读取全部 mode、合成声明、渲染成完整 patch 文本。 */
 export async function buildPatch() {
   const modes = await loadModes()
+  const reserved = new Set(['standard', 'chat', 'minimal', 'ptc', 'cordis'])
+  for (const mode of modes) {
+    if (typeof mode.id !== 'string' || !mode.id.startsWith('cyrene-')) {
+      throw new Error(`预设 id 必须使用 cyrene- 命名空间：${String(mode.id)}`)
+    }
+    if (reserved.has(mode.id)) throw new Error(`预设 id 与 DSH 内置预设冲突：${mode.id}`)
+  }
   const declarations = modes.map(buildDeclaration)
   const ids = declarations.map((d) => d.config.id)
   if (new Set(ids).size !== ids.length) throw new Error(`预设 id 重复：${ids.join(', ')}`)
