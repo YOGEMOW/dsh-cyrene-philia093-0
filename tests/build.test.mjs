@@ -29,16 +29,15 @@ test('生成物与 cordis.patch.yml 逐字一致（npm run build 后才能过）
 
 test('预设定义：id / 名称 / order / base 固定，且与契约一致', async () => {
   const modes = await loadModes()
-  assert.deepEqual(modes.map((m) => m.id), ['chat', 'cyrene-work'])
+  assert.deepEqual(modes.map((m) => m.id), ['cyrene-chat', 'cyrene-work'])
   const byId = Object.fromEntries(modes.map((m) => [m.id, m]))
-  assert.equal(byId.chat.loaderId, 'preset-chat')
-  assert.equal(byId.chat.patchExisting, true)
+  assert.equal(byId['cyrene-chat'].loaderId, 'preset-cyrene-chat')
   assert.equal(byId['cyrene-work'].loaderId, 'preset-cyrene-work')
-  assert.equal(byId.chat.order, 5)
+  assert.equal(byId['cyrene-chat'].order, 5)
   assert.equal(byId['cyrene-work'].order, 6)
-  assert.equal(byId.chat.base, 'standard')
+  assert.equal(byId['cyrene-chat'].base, 'standard')
   assert.equal(byId['cyrene-work'].base, 'cordis')
-  assert.equal(byId.chat.persona, 'persona/chat.md')
+  assert.equal(byId['cyrene-chat'].persona, 'persona/chat.md')
   assert.equal(byId['cyrene-work'].persona, 'persona/work.md')
   for (const mode of modes) {
     assert.equal(mode.name.length > 0, true)

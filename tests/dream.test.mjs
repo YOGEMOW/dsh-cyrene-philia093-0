@@ -23,7 +23,7 @@ const setup = () => {
   return { dir, root }
 }
 
-function fakeCtx({ preset = 'chat', schedule = true, sessionQuery = null, sessionTitle = null } = {}) {
+function fakeCtx({ preset = 'cyrene-chat', schedule = true, sessionQuery = null, sessionTitle = null } = {}) {
   const handlers = new Map()
   const created = []
   const scheduleService = schedule === false ? undefined : {
@@ -183,7 +183,7 @@ test('启动清理旧会话日程；update 失败时重建', async () => {
     const ctx = {
       get(name) {
         if (name === 'schedule') return schedule
-        if (name === 'agentPresets') return { composedPreset: () => 'chat' }
+        if (name === 'agentPresets') return { composedPreset: () => 'cyrene-chat' }
         return undefined
       },
       on(event, fn) {
@@ -252,7 +252,7 @@ test('列表富化：标题/工作区/未登记会话', async () => {
     const query = {
       async listSessions() {
         return [
-          { header: { id: 'sess-1', createdAt: 111, cwd: 'E:\\work\\proj', agentPreset: 'chat' }, live: true },
+          { header: { id: 'sess-1', createdAt: 111, cwd: 'E:\\work\\proj', agentPreset: 'cyrene-chat' }, live: true },
           { header: { id: 'sess-2', createdAt: 222, cwd: 'E:\\work\\other', agentPreset: 'cyrene-work' }, live: false },
         ]
       },
@@ -292,7 +292,7 @@ test('夜梦提示词带上今天真实对话摘录', async () => {
     const now = Date.now()
     const query = {
       async listSessions() {
-        return [{ header: { id: 'sess-1', createdAt: now, cwd: 'E:\\work\\proj', agentPreset: 'chat' }, live: true }]
+        return [{ header: { id: 'sess-1', createdAt: now, cwd: 'E:\\work\\proj', agentPreset: 'cyrene-chat' }, live: true }]
       },
       async readTitleSnapshots() {
         return []

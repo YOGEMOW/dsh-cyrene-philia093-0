@@ -48,7 +48,7 @@ dsh plugin --profile desktop remove dsh-cyrene
 dsh plugin --profile desktop remove dsh-cyrene-eternal-page-remembrance
 ```
 
-> 必须先卸：两者与新插件都有 `chat` / `cyrene-work` 预设 id，同时存在会导致注册表拒绝其中一份声明。
+> 必须先卸：旧插件曾使用 `chat` / `cyrene-work` 预设 id，同时存在会导致注册表拒绝其中一份声明。DSH 0.3.0 起昔涟聊天使用 `cyrene-chat`。
 
 ## 3. 安装新卷
 
@@ -62,7 +62,7 @@ dsh plugin --profile desktop add link:E:/DSH-workspace/dsh-cyrene-philia093-0
 
 - 新建对话，模式选择器出现「昔涟聊天模式」「德谬歌工作模式」；
 - `/cyrene doctor`：persona 指纹、注入预算、记忆条目数、迁移报告、夜梦/思源状态、漂移告警；`/cyrene sync` / `/cyrene backup` 可手动同步/备份；
-- 旧会话（preset id `chat` / `cyrene-work`）能恢复；
+- 旧会话恢复后需选择 `cyrene-chat` / `cyrene-work` 预设；
 - 抽查记忆：`/memory` 看到四问锚点与条目统计。
 
 ## 4.1 0.4.0 布局迁移（旧卷 → 岁月涟漪/梦境）

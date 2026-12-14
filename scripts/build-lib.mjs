@@ -80,7 +80,6 @@ export function buildDeclaration(mode) {
   }
   return {
     loaderId: mode.loaderId,
-    patch: mode.patchExisting === true,
     config: {
       id: mode.id,
       name: mode.name,
@@ -208,25 +207,17 @@ const HEADER = `# dsh-cyrene-philia093-0 bundle patch
 export function renderPatch(declarations) {
   const out = [HEADER, '- insert:', `    - id: ${quote(PLUGIN_NAME)}`, `      name: ${quote(PLUGIN_NAME)}`, '']
   for (const decl of declarations) {
-    if (decl.patch === true) {
-      // 覆盖 DSH 内置的 preset-chat，而不是插入第二个 config.id=chat 的预设。
-      out.push(`- id: ${quote(decl.loaderId)}`)
-      out.push(`  name: ${quote('@deepseek-ai/dsh-agent-preset')}`)
-      out.push('  config:')
-    } else {
-      out.push('- insert:')
-      out.push(`    - id: ${quote(decl.loaderId)}`)
-      out.push(`      name: ${quote('@deepseek-ai/dsh-agent-preset')}`)
-      out.push('      config:')
-    }
+    out.push('- insert:')
+    out.push(`    - id: ${quote(decl.loaderId)}`)
+    out.push(`      name: ${quote('@deepseek-ai/dsh-agent-preset')}`)
+    out.push('      config:')
     const cfg = decl.config
-    const pad = decl.patch === true ? '    ' : '        '
-    out.push(`${pad}id: ${quote(cfg.id)}`)
-    if (cfg.name !== undefined) out.push(`${pad}name: ${quote(cfg.name)}`)
-    if (cfg.description !== undefined) out.push(`${pad}description: ${quote(cfg.description)}`)
-    if (cfg.order !== undefined) out.push(`${pad}order: ${cfg.order}`)
-    out.push(`${pad}plugins:`)
-    out.push(...renderRows(cfg.plugins, decl.patch === true ? 6 : 10))
+    out.push(`        id: ${quote(cfg.id)}`)
+    if (cfg.name !== undefined) out.push(`        name: ${quote(cfg.name)}`)
+    if (cfg.description !== undefined) out.push(`        description: ${quote(cfg.description)}`)
+    if (cfg.order !== undefined) out.push(`        order: ${cfg.order}`)
+    out.push('        plugins:')
+    out.push(...renderRows(cfg.plugins, 10))
     out.push('')
   }
   return `${out.join('\n').replace(/\s+$/, '')}\n`

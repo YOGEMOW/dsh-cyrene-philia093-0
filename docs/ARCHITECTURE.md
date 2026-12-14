@@ -11,7 +11,7 @@
 |---|---|
 | 包名 / 仓库名 | `dsh-cyrene-philia093-0`（第一卷 = 卷 0） |
 | 显示名 | 昔涟（PHILIA093） |
-| 预设 id | 沿用 `chat` / `cyrene-work`（旧会话可续；安装前先卸旧插件） |
+| 预设 id | `cyrene-chat` / `cyrene-work`（不覆盖官方 `chat`；安装前先卸旧插件） |
 | 预设显示名 | 昔涟聊天模式 / 德谬歌工作模式（不变） |
 | 聊天档位 | **sealed**（`complete: true`），在此前提下尽可能放全能力 |
 | 工作档位 | **sealed**，能力集 = cordis（含 tool-cordis、agent-preset 技能、plugin_manager） |
@@ -191,18 +191,18 @@ dsh-cyrene-philia093-0/
 - 插件 `Config` schema 收口全部开关（fidelity 锁 sealed；memory/dream/mirror/wuyu/rails）；
 - `agentPresets.readDocument('standard'/'cordis')` 做生成漂移告警；
 - `commands`：`/memory`、`/dream`、`/memory-restore`、`/cyrene doctor`；
-- 夜梦用 schedule 服务创建会话（preset `chat` + 梦剧本）；
+- 夜梦用 schedule 服务创建会话（preset `cyrene-chat` + 梦剧本）；
 - 记忆工具 preset 作用域注册，标准模式不可见。
 
 ---
 
 ## 7. 跨插件契约与退役
 
-`docs/CONTRACT.md` 固定：预设 id（`chat`/`cyrene-work` 永不变）、变量所有权（`{{cyrene_memory}}`、`{{user_nickname}}`）、注入 order 表、存储路径与格式版本、单例约束（一个 `DSH_HOME` 只能一个昔涟记忆引擎）、旧插件退役清单。
+`docs/CONTRACT.md` 固定：预设 id（`cyrene-chat`/`cyrene-work`）、变量所有权（`{{cyrene_memory}}`、`{{user_nickname}}`）、注入 order 表、存储路径与格式版本、单例约束（一个 `DSH_HOME` 只能一个昔涟记忆引擎）、旧插件退役清单。
 
 **迁移顺序**：备份 `~/.dsh` → `scripts/import.mjs` 导入 `cyrene-memory.md` + `cyrene-eternal-page-remembrance/`（按文本 hash 幂等，生成迁移报告）→ 卸载两个旧插件 → 安装新卷 → 重启 → `/cyrene doctor` 校验。
 
-会话：预设 id 不变，旧 `chat`/`cyrene-work` 会话在新插件上继续（注册表重启后使用同 id 的当前定义）。
+会话：使用 `cyrene-chat`/`cyrene-work`；DSH 0.3.0 官方 `chat` 预设独立保留。
 
 ---
 

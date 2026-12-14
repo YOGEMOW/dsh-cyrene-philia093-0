@@ -105,7 +105,7 @@ const REQUIRED_CYRENE_ROWS = ['persona', 'cyrene-runtime', 'cyrene-commands', 'c
  * 检查已安装的昔涟预设是否挂载了关键行。
  * base 文档在新版 DSH 里可能读不到；这里退一步验证真正会运行的两个预设。
  */
-export async function checkInstalledPresets(agentPresets, ids = ['chat', 'cyrene-work']) {
+export async function checkInstalledPresets(agentPresets, ids = ['cyrene-chat', 'cyrene-work']) {
   const out = []
   for (const id of ids) {
     try {

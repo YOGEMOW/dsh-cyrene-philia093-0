@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.9] — 2026-12-14
+
+- 撤回 0.6.8 覆盖官方 `preset-chat` 的方案：官方 `chat` 预设保留；
+  昔涟聊天预设改用独立 id `cyrene-chat`，避免 `Duplicate agent preset: chat`。
+- `injectPresets`、会话徽标、漂移检测、测试与文档同步更新。
+- 测试：213 项。
+
 ## [0.6.8] — 2026-12-14
 
 - 修复 DSH 0.3.0 的 `Duplicate agent preset: chat`：聊天模式改为 patch 覆盖官方

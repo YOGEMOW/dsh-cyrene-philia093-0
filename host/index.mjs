@@ -3,7 +3,7 @@
  *
  * 职责边界：
  *   - Host：记忆根目录、配置、`cyreneMemory` 服务（跨会话、可被多个预设消费）；
- *   - Preset（runtime）：注入轨道与工具，只对 chat / cyrene-work 生效。
+ *   - Preset（runtime）：注入轨道与工具，只对 cyrene-chat / cyrene-work 生效。
  *
  * 第 3 步只提供 service + 建树；夜梦调度、思源镜像、备份、doctor 在第 4/6 步接入。
  */

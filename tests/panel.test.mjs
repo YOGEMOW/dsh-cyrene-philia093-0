@@ -57,7 +57,7 @@ function fakeService(root) {
         return { ok: true, message: '已启动整理。' }
       },
       listSessions() {
-        return [{ id: 's1', shortId: 's1', live: true, enabled: true, scheduled: true, lastActiveAt: 1, lastUserText: '测试', preset: 'chat' }]
+        return [{ id: 's1', shortId: 's1', live: true, enabled: true, scheduled: true, lastActiveAt: 1, lastUserText: '测试', preset: 'cyrene-chat' }]
       },
       setSessionEnabled(sessionId, enabled) {
         return { ok: true, session: { id: sessionId, enabled } }

@@ -9,7 +9,7 @@ DSH `0.3.0-rc.1` 内置了 `preset-chat`（config.id = `chat`）。插件此前�
 Duplicate agent preset: chat
 ```
 
-## 修复
+> ⚠️ v0.6.8 的覆盖官方 `chat` 方案已由 v0.6.9 撤回；现使用独立的 `cyrene-chat` 预设。\n\n## 修复
 
 - 插件聊天模式改为 **patch 覆盖** DSH 内置的 `preset-chat` 行，不再插入第二个
   `config.id=chat` 的预设；

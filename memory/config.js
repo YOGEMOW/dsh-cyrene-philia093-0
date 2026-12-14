@@ -14,7 +14,7 @@ export const DEFAULTS = {
   /** 是否注入（只对 injectPresets 里的预设会话生效）。 */
   injectEnabled: true,
   /** 允许注入的 agentPreset id；空数组 = 所有会话都不注入（工具仍可用）。 */
-  injectPresets: ['chat', 'cyrene-work'],
+  injectPresets: ['cyrene-chat', 'cyrene-work'],
   /** 逃生开关：true 时忽略预设判断，所有会话都注入（仅调试用）。 */
   injectAll: false,
   /** 每条用户消息最多注入几条「相关」记忆。 */

@@ -664,7 +664,7 @@ window.__ModuleLoader__.load({
       }, [note])
 
       if (info === null) return null
-      if (info.preset !== 'chat' && info.preset !== 'cyrene-work') return null
+      if (info.preset !== 'cyrene-chat' && info.preset !== 'cyrene-work') return null
       const text = info.running ? '忆·梦中' : info.dreamedToday ? '忆·已整理' : '忆·待整理'
       const action = info.dreamedToday ? 'sync' : 'dream'
       const click = async () => {

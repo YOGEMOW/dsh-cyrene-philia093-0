@@ -5,12 +5,12 @@
 
 ## 1. 项目是什么
 
-- 包名：`dsh-cyrene-philia093-0`，版本 `0.6.8`。
+- 包名：`dsh-cyrene-philia093-0`，版本 `0.6.9`。
 - 类型：**纯 Bundle 插件**（不含客户端构建链、无第三方运行时依赖），随 DSH `>=0.3.0-rc.1` 运行。
 - 入口：`host/index.mjs`（宿主行）＋ `cordis.patch.yml`（两个预设声明）。
 - 合并并取代：`dsh-cyrene` 0.6.3 与 `dsh-cyrene-eternal-page-remembrance` 0.5.4。
   旧插件仓库只读，不得修改。
-- **不共存**：新插件沿用预设 id `chat` / `cyrene-work`；`chat` 以 patch 覆盖 DSH 内置 `preset-chat` 行；同一 `DSH_HOME` 只能有一个昔涟记忆引擎。
+- **不共存**：昔涟预设 id 为 `cyrene-chat` / `cyrene-work`；不覆盖 DSH 内置 `chat` 预设；同一 `DSH_HOME` 只能有一个昔涟记忆引擎。
 
 ## 2. 目录与职责
 
@@ -36,7 +36,7 @@
 
 | 预设 id | order | base | 档位 | tail | groupPatches |
 |---|---|---|---|---|---|
-| `chat` | 5 | standard | sealed | `cyrene-runtime`、`cyrene-commands` | `planning` 组内 `cyrene-plan-bridge` |
+| `cyrene-chat` | 5 | standard | sealed | `cyrene-runtime`、`cyrene-commands` | `planning` 组内 `cyrene-plan-bridge` |
 | `cyrene-work` | 6 | cordis | sealed | 同上 | 同上 |
 
 - **sealed**：`persona` 行 `config.complete: true`，系统提示词只保留 persona 前缀。

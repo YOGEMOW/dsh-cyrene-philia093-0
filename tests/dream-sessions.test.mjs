@@ -31,10 +31,10 @@ test('默认开启；touch 后登记；可逐会话关闭', () => {
     assert.equal(empty.defaultEnabled, true)
     assert.equal(isDreamEnabled(empty, 's1'), true)
 
-    touchDreamSession(root, 's1', { preset: 'chat', lastUserText: '  今天  有点累  ' })
+    touchDreamSession(root, 's1', { preset: 'cyrene-chat', lastUserText: '  今天  有点累  ' })
     let state = loadDreamSessions(root)
     assert.equal(state.sessions.s1.lastUserText, '今天 有点累')
-    assert.equal(state.sessions.s1.preset, 'chat')
+    assert.equal(state.sessions.s1.preset, 'cyrene-chat')
     assert.equal(isDreamEnabled(state, 's1'), true)
 
     setDreamEnabled(root, 's1', false)

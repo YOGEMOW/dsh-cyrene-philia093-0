@@ -49,7 +49,7 @@ function modernCtx() {
     },
   }
   const services = {
-    agentPresets: { composedPreset: () => 'chat' },
+    agentPresets: { composedPreset: () => 'cyrene-chat' },
     agents: { list: () => [{ id: 'sess-1', session: { id: 'sess-1', header: { createdAt: 1 } }, ctx: {} }] },
     schedule,
   }
