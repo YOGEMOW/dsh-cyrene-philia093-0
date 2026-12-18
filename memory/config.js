@@ -58,7 +58,7 @@ export const DEFAULTS = {
   /** 外部日报联动（刷B站 → 余页归档 + 五育记忆）。 */
   integrations: {
     bilibili: {
-      enabled: true,
+      enabled: false,
       reportDir: '',
       importAfter: '22:00:00',
       lookbackDays: 7,

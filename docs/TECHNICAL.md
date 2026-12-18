@@ -5,7 +5,7 @@
 
 ## 1. 项目是什么
 
-- 包名：`dsh-cyrene-philia093-0`，版本 `0.7.1`。
+- 包名：`dsh-cyrene-philia093-0`，版本 `0.7.2`。
 - 类型：**纯 Bundle 插件**（不含客户端构建链、无第三方运行时依赖），随 DSH `>=0.3.0-rc.1` 运行。
 - 入口：`host/index.mjs`（宿主行）＋ `cordis.patch.yml`（两个预设声明）。
 - 合并并取代：`dsh-cyrene` 0.6.3 与 `dsh-cyrene-eternal-page-remembrance` 0.5.4。
@@ -58,7 +58,7 @@
 - `host/dream.mjs`：逐会话夜梦登记、日程、标记处理、租约、收尾、统合提示词。
 - `host/maintenance.mjs`：30 分钟 tick + `flushSoon`（`tool/result`/`turn/end` 1.5s 防抖镜像）、
   每日快照、月度体检、月/年滚动。
-- `host/bilibili.mjs`：读取 `bili-duty/out/YYYY-MM-DD.md`（默认与记忆根同级的 `.dsh/bili-duty/out`），
+- `host/bilibili.mjs`（默认关闭，启用后才工作）：读取 `bili-duty/out/YYYY-MM-DD.md`（默认与记忆根同级的 `.dsh/bili-duty/out`），
   成功报告原文归档 `余页/刷B站/YYYY/MM/YYYY-MM-DD.md`，筛「值得看」视频走五育闸门写入日档；
   状态在 `元/刷B站导入.json`，按 `日期+BV` 去重；失败报告/代码块日志不导入。
 - `host/panel.mjs`：`/dsh-cyrene-philia093-0/{status,session,action}` HTTP 路由。

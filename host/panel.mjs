@@ -151,6 +151,17 @@ export function buildPanelStatus({ service, agents } = {}) {
         time: config.dream?.time ?? '23:30:00',
         timeZone: config.dream?.timeZone ?? 'Asia/Shanghai',
       },
+      integrations: {
+        bilibili: {
+          enabled: config.integrations?.bilibili?.enabled === true,
+          reportDir: config.integrations?.bilibili?.reportDir ?? '',
+          importAfter: config.integrations?.bilibili?.importAfter ?? '22:00:00',
+          lookbackDays: config.integrations?.bilibili?.lookbackDays ?? 7,
+          minTier: config.integrations?.bilibili?.minTier ?? '值得看',
+          maxMemoriesPerDay: config.integrations?.bilibili?.maxMemoriesPerDay ?? 2,
+          archiveRaw: config.integrations?.bilibili?.archiveRaw !== false,
+        },
+      },
     },
     settingsOverride: Object.keys(readSettings(root)).length > 0,
     agents: typeof agents === 'number' ? agents : undefined,
@@ -241,6 +252,14 @@ export function createPanelHandler({ ctx, service, pluginVersion = '0.0.0' }) {
           return send(res, 200, result.ok === true
             ? { ok: true, message: result.message ?? '已启动整理。' }
             : { ok: false, error: result.error ?? '启动失败' })
+        }
+        if (action === 'import-bilibili') {
+          const run = service?.maintenance?.importBilibiliNow
+          if (typeof run !== 'function') return send(res, 400, { ok: false, error: '刷B站联动未安装' })
+          const result = await run({ force: true })
+          return send(res, 200, result.ok === true
+            ? { ok: true, message: `刷B站导入：记忆 ${result.imported ?? 0} 条｜原始归档 ${result.archived ?? 0} 篇` }
+            : { ok: false, error: `刷B站导入有错误：${(result.errors ?? []).join('；') || '未知原因'}` })
         }
         if (action === 'save-config') {
           const result = writeSettings(service.root, body?.config)
