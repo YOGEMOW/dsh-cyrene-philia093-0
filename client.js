@@ -347,6 +347,16 @@ window.__ModuleLoader__.load({
         setForm((current) => ({ ...current, [section]: { ...current?.[section], [key]: value } }))
       }
 
+      const patchBili = (key, value) => {
+        setForm((current) => ({
+          ...(current ?? {}),
+          integrations: {
+            ...(current?.integrations ?? {}),
+            bilibili: { ...(current?.integrations?.bilibili ?? {}), [key]: value },
+          },
+        }))
+      }
+
       const toggleDreamSession = async (session, enabled) => {
         setBusy(`session:${session.id}`)
         setNotice({ tone: '', text: '' })
@@ -395,6 +405,7 @@ window.__ModuleLoader__.load({
       const siyuan = current.siyuan ?? {}
       const backupCfg = current.backup ?? {}
       const dreamCfg = current.dream ?? {}
+      const bili = current.integrations?.bilibili ?? {}
       const disabled = busy !== ''
       const quote = (value) => (value === undefined || value === null || value === '' ? '—' : String(value))
       const selfSplit = splitVolume(anchors.self)
@@ -633,118 +644,58 @@ window.__ModuleLoader__.load({
         ),
         h(
           'div',
-          { style: ui.footnote },
-          `夜梦 ${dream.time ?? '—'} ${dream.timeZone ?? ''} · 任务 ${dream.schedules ?? 0} 个 · 记忆根与设置文件可手动备份；恢复手册见 docs/RECOVERY.md`
-        )
-      )
-    }
-
-    // ── 联动设置页 ──────────────────────────────────────────────────────────
-    function IntegrationsPanel() {
-      const [state, setState] = React.useState({ loading: true, error: '', data: null })
-      const [busy, setBusy] = React.useState('')
-      const [notice, setNotice] = React.useState({ tone: '', text: '' })
-      const [form, setForm] = React.useState(null)
-
-      const refresh = React.useCallback(async () => {
-        try {
-          const data = await getStatus()
-          setState({ loading: false, error: '', data })
-          setForm((current) => current ?? (data.config?.integrations?.bilibili ?? {}))
-        } catch (error) {
-          setState({ loading: false, error: error instanceof Error ? error.message : String(error), data: null })
-        }
-      }, [])
-
-      React.useEffect(() => {
-        void refresh()
-      }, [refresh])
-
-      const patch = (key, value) => {
-        setForm((current) => ({ ...(current ?? {}), [key]: value }))
-      }
-
-      const save = async () => {
-        setBusy('save')
-        setNotice({ tone: '', text: '' })
-        try {
-          const result = await postAction('save-config', { config: { integrations: { bilibili: form ?? {} } } })
-          setNotice({ tone: 'ok', text: result.message ?? '已保存' })
-        } catch (error) {
-          setNotice({ tone: 'error', text: `失败：${error instanceof Error ? error.message : String(error)}` })
-        } finally {
-          setBusy('')
-        }
-      }
-
-      const importNow = async () => {
-        setBusy('import')
-        setNotice({ tone: '', text: '' })
-        try {
-          const result = await postAction('import-bilibili')
-          setNotice({ tone: 'ok', text: result.message ?? '已导入' })
-          await refresh()
-        } catch (error) {
-          setNotice({ tone: 'error', text: `失败：${error instanceof Error ? error.message : String(error)}` })
-        } finally {
-          setBusy('')
-        }
-      }
-
-      if (state.loading) {
-        return h('div', { style: ui.page }, h('div', { style: ui.card }, h('div', { style: ui.cardTitle }, '昔涟 · 联动'), h('div', { style: ui.cardHint }, '读取中…')))
-      }
-      if (state.error !== '') {
-        return h('div', { style: ui.page }, h('div', { style: ui.card }, h('div', { style: ui.cardTitle }, '昔涟 · 联动：读取失败'), h('div', { style: { ...ui.cardHint, marginTop: 6 } }, state.error), h('div', { style: { marginTop: 10 } }, h(Btn, { onClick: refresh }, '重试'))))
-      }
-
-      const bili = form ?? state.data?.config?.integrations?.bilibili ?? {}
-      const disabled = busy !== ''
-      const bannerStyle = notice.tone === 'ok' ? { ...ui.banner, ...ui.bannerOk } : notice.tone === 'error' ? { ...ui.banner, ...ui.bannerError } : ui.banner
-      return h(
-        'div',
-        { style: ui.page },
-        h(
-          'div',
-          { style: ui.hero },
+          { style: ui.card },
           h(
             'div',
-            { style: ui.heroText },
-            h('div', { style: ui.title }, '昔涟 · 联动'),
-            h('div', { style: ui.subtitle }, '外部插件联动只在开启时工作；不使用的插件不会读取数据、不会写入记忆')
-          )
-        ),
-        notice.text === '' ? null : h('div', { style: bannerStyle }, notice.text),
-        h(
-          'div',
-          { style: ui.card },
-          h('div', { style: ui.cardHead }, h('div', { style: ui.cardTitle }, '刷B站'), h('div', { style: ui.cardHint }, 'bili-duty')),
-          h('div', { style: ui.mutedLine }, '读取刷B站日报，原文归档到 余页/刷B站，选中的视频收获经五育闸门写入记忆并同步思源。'),
+            { style: ui.cardHead },
+            h('div', { style: ui.cardTitle }, '联动'),
+            h('div', { style: ui.cardHint }, '默认关闭；只开启实际使用的插件')
+          ),
+          h(
+            'div',
+            { style: ui.mutedLine },
+            '外部插件联动在这里单独管理，未开启时维护 tick 不读取对应数据、不写入记忆。其他插件联动以后也陆续放到这个卡片里。'
+          ),
+          h(
+            'div',
+            { style: ui.cardHead },
+            h('div', { style: ui.cardTitle }, '刷B站'),
+            h('div', { style: ui.cardHint }, 'bili-duty')
+          ),
+          h(
+            'div',
+            { style: ui.mutedLine },
+            '读取刷B站日报，原文归档到 余页/刷B站，选中的视频收获经五育闸门写入记忆并同步思源。'
+          ),
           h(
             'div',
             { style: ui.fieldGrid },
-            h(Switch, { caption: '启用刷B站联动', checked: bili.enabled === true, onChange: (v) => patch('enabled', v) }),
-            h(Field, { caption: '日报目录（留空自动）', value: bili.reportDir ?? '', placeholder: '~/.dsh/bili-duty/out', onChange: (v) => patch('reportDir', v) }),
-            h(Field, { caption: '开始导入时间', value: bili.importAfter ?? '22:00:00', placeholder: '22:00:00', onChange: (v) => patch('importAfter', v) }),
-            h(Field, { caption: '回看天数', type: 'number', value: bili.lookbackDays ?? 7, onChange: (v) => patch('lookbackDays', v) }),
+            h(Switch, { caption: '启用刷B站联动', checked: bili.enabled === true, onChange: (v) => patchBili('enabled', v) }),
+            h(Field, { caption: '日报目录（留空自动）', value: bili.reportDir ?? '', placeholder: '~/.dsh/bili-duty/out', onChange: (v) => patchBili('reportDir', v) }),
+            h(Field, { caption: '开始导入时间', value: bili.importAfter ?? '22:00:00', placeholder: '22:00:00', onChange: (v) => patchBili('importAfter', v) }),
+            h(Field, { caption: '回看天数', type: 'number', value: bili.lookbackDays ?? 7, onChange: (v) => patchBili('lookbackDays', v) }),
             h(Select, {
               caption: '最低档位',
               value: bili.minTier ?? '值得看',
-              onChange: (v) => patch('minTier', v),
+              onChange: (v) => patchBili('minTier', v),
               options: [['值得看', '值得看'], ['可以看', '可以看（含可以看）']],
             }),
-            h(Field, { caption: '每日最多写入', type: 'number', value: bili.maxMemoriesPerDay ?? 2, onChange: (v) => patch('maxMemoriesPerDay', v) }),
-            h(Switch, { caption: '归档日报原文到余页', checked: bili.archiveRaw !== false, onChange: (v) => patch('archiveRaw', v) })
+            h(Field, { caption: '每日最多写入', type: 'number', value: bili.maxMemoriesPerDay ?? 2, onChange: (v) => patchBili('maxMemoriesPerDay', v) }),
+            h(Switch, { caption: '归档日报原文到余页', checked: bili.archiveRaw !== false, onChange: (v) => patchBili('archiveRaw', v) })
           ),
           h(
             'div',
             { style: { ...ui.toolbar, marginTop: 12 } },
-            h(Btn, { primary: true, disabled, onClick: () => void save() }, busy === 'save' ? '保存中…' : '保存联动设置'),
-            h(Btn, { disabled, onClick: () => void importNow() }, busy === 'import' ? '导入中…' : '立即导入'),
-            h('span', { style: ui.cardHint }, '保存后重启 DSH 生效；未开启时维护 tick 直接跳过')
+            h(Btn, { primary: true, disabled, onClick: () => void save() }, busy === 'save' ? '保存中…' : '保存设置'),
+            h(Btn, { disabled, onClick: () => void run('import-bilibili') }, busy === 'import-bilibili' ? '导入中…' : '立即导入'),
+            h('span', { style: ui.cardHint }, '保存联动设置后重启 DSH 生效；未开启时维护 tick 直接跳过')
           )
         ),
-        h('div', { style: ui.footnote }, '默认关闭：只有实际使用的联动才开启。其他联动将陆续放在这个独立页面。')
+        h(
+          'div',
+          { style: ui.footnote },
+          `夜梦 ${dream.time ?? '—'} ${dream.timeZone ?? ''} · 任务 ${dream.schedules ?? 0} 个 · 记忆根与设置文件可手动备份；恢复手册见 docs/RECOVERY.md`
+        )
       )
     }
 
@@ -832,12 +783,6 @@ window.__ModuleLoader__.load({
           ctx.slots.register(
             { name: 'settings.section', id: 'dsh-cyrene-philia093-0', order: 90, label: '昔涟 · 一页永恒' },
             (props) => h(Panel, { ...props, openSession })
-          )
-        )
-        ctx.slots.inject('settings.section', () =>
-          ctx.slots.register(
-            { name: 'settings.section', id: 'dsh-cyrene-philia093-0-integrations', order: 91, label: '昔涟 · 联动' },
-            IntegrationsPanel
           )
         )
         ctx.slots.inject('conversation.session.header.actions', () =>
