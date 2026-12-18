@@ -195,6 +195,7 @@ export function commandHelpText() {
     '/cyrene 诊断（doctor） —— 体检：记忆/轨道/漂移/夜梦/备份',
     '/cyrene 记忆（memory） —— 看看我记得的你、最近的记忆',
     '/cyrene 整理（dream） —— 不等晚上，现在就整理一次',
+    '/cyrene 刷B站（bilibili） —— 导入最新B站日报：原文归档，选中的收获写进记忆',
     '/cyrene 同步（sync） —— 现在就把记忆同步到思源',
     '/cyrene 备份（backup） —— 现在做一份本地快照',
     '/cyrene 月响（roll） —— 立即整理本月月响与年度文件',
@@ -218,6 +219,7 @@ export function parseCyreneCommand(rawInput) {
   if (/^(doctor|诊断|体检|检查)$/i.test(text)) return { action: 'doctor' }
   if (/^(memory|记忆|记忆概览|看看记忆)$/i.test(text)) return { action: 'memory' }
   if (/^(dream|整理|立即整理|整理记忆|立刻整理)$/i.test(text)) return { action: 'dream' }
+  if (/^(bilibili|b站|刷b站|刷B站|哔哩哔哩)$/i.test(text)) return { action: 'bilibili' }
   if (/^(sync|同步|立即同步)$/i.test(text)) return { action: 'sync' }
   if (/^(backup|备份|快照|立即备份)$/i.test(text)) return { action: 'backup' }
   if (/^(roll|月响|月档|整理月响|整理月档|年轮|年档|整理年轮|整理年档|整理月年)$/i.test(text)) return { action: 'roll' }
@@ -241,8 +243,8 @@ export function commandDefinitions(scope, service, pluginVersion = VERSION) {
   return [
     {
       name: 'cyrene',
-      description: '昔涟：帮助 / 诊断 / 记忆 / 整理 / 同步 / 备份 / 恢复 / 夜梦 / 开卷（中英文都能用）',
-      input: { hint: '帮助｜诊断｜记忆｜整理｜同步｜备份｜恢复｜夜梦｜开卷' },
+      description: '昔涟：帮助 / 诊断 / 记忆 / 整理 / 刷B站 / 同步 / 备份 / 恢复 / 夜梦 / 开卷（中英文都能用）',
+      input: { hint: '帮助｜诊断｜记忆｜整理｜刷B站｜同步｜备份｜恢复｜夜梦｜开卷' },
       handler: async (invocation) => {
         const rawInput = String(invocation?.rawInput ?? '').trim()
         const parsed = parseCyreneCommand(rawInput)
@@ -276,6 +278,14 @@ export function commandDefinitions(scope, service, pluginVersion = VERSION) {
           return result.ok === true
             ? { kind: 'success', text: result.message ?? '已启动整理。' }
             : { kind: 'error', text: result.error ?? '启动失败。' }
+        }
+        if (parsed.action === 'bilibili') {
+          const run = service?.maintenance?.importBilibiliNow
+          if (typeof run !== 'function') return { kind: 'error', text: '刷B站联动未安装。' }
+          const result = run({ force: true })
+          return result.ok === true
+            ? { kind: 'success', text: `刷B站导入：记忆 ${result.imported ?? 0} 条｜原始归档 ${result.archived ?? 0} 篇${result.skipped === true ? '（未找到日报）' : ''}。` }
+            : { kind: 'error', text: `刷B站导入有错误：${(result.errors ?? []).join('；') || '未知原因'}` }
         }
         if (parsed.action === 'roll') {
           const now = Date.now()

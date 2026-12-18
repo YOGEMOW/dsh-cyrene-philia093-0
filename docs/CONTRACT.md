@@ -112,6 +112,8 @@ cyrene 保留 `context` order 区间 **100–199**；区间外不得占用。
 梦境/YYYY/MM/YYYY-MM-DD.md
 档/                  滚动档（月/年统计派生）
 余页/                自由写作区（不注入、不日常检索、只受配额）
+余页/刷B站/          刷B站日报原文归档（不注入；按 integrations.bilibili 自动导入）
+元/刷B站导入.json    刷B站导入去重状态（按 日期+BV）
 余页/待定/YYYY-MM-DD.md   五育闸门未通过的记忆（月/年检复检对象）
 元/                  卷索引、迁移报告、配额与配置（模型不可写）
 <root 同级>/cyrene-philia093-0-snapshots/   每日快照（保留 7 份，不占根目录配额）

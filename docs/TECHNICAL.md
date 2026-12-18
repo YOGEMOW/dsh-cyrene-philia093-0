@@ -5,7 +5,7 @@
 
 ## 1. 项目是什么
 
-- 包名：`dsh-cyrene-philia093-0`，版本 `0.6.10`。
+- 包名：`dsh-cyrene-philia093-0`，版本 `0.7.0`。
 - 类型：**纯 Bundle 插件**（不含客户端构建链、无第三方运行时依赖），随 DSH `>=0.3.0-rc.1` 运行。
 - 入口：`host/index.mjs`（宿主行）＋ `cordis.patch.yml`（两个预设声明）。
 - 合并并取代：`dsh-cyrene` 0.6.3 与 `dsh-cyrene-eternal-page-remembrance` 0.5.4。
@@ -27,7 +27,7 @@
 | `runtime/` | 预设半：轨道、能力总则、计划桥、记忆工具、命令、截面镜像 |
 | `memory/` | 记忆引擎（从一页永恒迁入）：解析/存储/检索/注入/五育/夜梦/思源/恢复 |
 | `client.js` | Client 半：设置面板、会话头徽标 |
-| `tests/` | 214 项单元/契约/迁移/恢复测试，合成数据 |
+| `tests/` | 216 项单元/契约/迁移/恢复测试，合成数据 |
 | `docs/` | 架构、契约、迁移、恢复、基线、发布说明 |
 
 ## 3. 组合与预设
@@ -58,6 +58,9 @@
 - `host/dream.mjs`：逐会话夜梦登记、日程、标记处理、租约、收尾、统合提示词。
 - `host/maintenance.mjs`：30 分钟 tick + `flushSoon`（`tool/result`/`turn/end` 1.5s 防抖镜像）、
   每日快照、月度体检、月/年滚动。
+- `host/bilibili.mjs`：读取 `bili-duty/out/YYYY-MM-DD.md`（默认与记忆根同级的 `.dsh/bili-duty/out`），
+  成功报告原文归档 `余页/刷B站/YYYY/MM/YYYY-MM-DD.md`，筛「值得看」视频走五育闸门写入日档；
+  状态在 `元/刷B站导入.json`，按 `日期+BV` 去重；失败报告/代码块日志不导入。
 - `host/panel.mjs`：`/dsh-cyrene-philia093-0/{status,session,action}` HTTP 路由。
 - `host/drift.mjs`：用 `agentPresets.readDocument` 对比内置预设行 id，仅告警。
 
@@ -138,7 +141,7 @@
 ## 8. 构建、测试与发布
 
 ```bash
-npm test              # 214 项
+npm test              # 216 项
 npm run harness:check # node --check 全部运行时代码（含 client.js）
 npm run build         # 生成 cordis.patch.yml
 npm run check         # 生成一致性

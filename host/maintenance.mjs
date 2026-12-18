@@ -14,6 +14,7 @@ import { join } from 'node:path'
 import { loadEntries } from '../memory/entries.js'
 import { collectAnchorSourceBlocks, compactAllAnchors, readAnchors } from '../memory/anchor.js'
 import { summarizeAnchorBlocks } from './anchor-summary.mjs'
+import { importBilibili } from './bilibili.mjs'
 import { monthlyAudit } from '../memory/audit.js'
 import { rollCalendars } from '../memory/rolling.js'
 import { runWatchdog } from '../memory/watchdog.js'
@@ -215,6 +216,15 @@ export function installMaintenance(ctx, service, rawSiyuan) {
     }
   }
 
+  /** 手动立即导入刷B站日报（/cyrene 刷B站 或 工具）。 */
+  const importBilibiliNow = (options = {}) => {
+    const result = importBilibili(root, cfg?.integrations?.bilibili, options)
+    if (result.imported > 0 || result.archived > 0) {
+      metaLog('维护.log', `bilibili manual imported=${result.imported} archived=${result.archived} days=${result.days.join(',') || '-'}`)
+    }
+    return result
+  }
+
   /** 手动立即同步思源（面板/命令用）。 */
   const syncNow = async () => {
     const result = await runMirror()
@@ -243,6 +253,15 @@ export function installMaintenance(ctx, service, rawSiyuan) {
     } catch (error) {
       metaLog('维护.log', `audit/roll failed ${error instanceof Error ? error.message : String(error)}`)
     }
+    let bilibili = null
+    try {
+      bilibili = importBilibili(root, cfg?.integrations?.bilibili)
+      if (bilibili.imported > 0 || bilibili.archived > 0) {
+        metaLog('维护.log', `bilibili imported=${bilibili.imported} archived=${bilibili.archived} days=${bilibili.days.join(',') || '-'}`)
+      }
+    } catch (error) {
+      metaLog('维护.log', `bilibili failed ${error instanceof Error ? error.message : String(error)}`)
+    }
     try {
       const blocks = []
       for (const key of ['self', 'user', 'origin', 'goal']) blocks.push(...collectAnchorSourceBlocks(root, key))
@@ -266,7 +285,7 @@ export function installMaintenance(ctx, service, rawSiyuan) {
       metaLog('看门狗.log', `failed ${error instanceof Error ? error.message : String(error)}`)
     }
     metaLog('维护.log', `tick reason=${reason} mirror=${mirror.ok === true} backup=${backup.ok === true} ${Date.now() - started}ms`)
-    return { mirror, backup, monthly, rolling, watchdog }
+    return { mirror, backup, monthly, rolling, bilibili, watchdog }
   }
 
   /** 写后实时同步：防抖合并，最多等 `debounceMs`（默认 1500ms）。 */
@@ -312,6 +331,7 @@ export function installMaintenance(ctx, service, rawSiyuan) {
     runBackup,
     syncNow,
     backupNow,
+    importBilibiliNow,
     flushSoon,
     status() {
       return {

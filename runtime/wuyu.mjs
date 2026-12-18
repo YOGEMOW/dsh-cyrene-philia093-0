@@ -68,6 +68,7 @@ export function draftEntry(input = {}) {
       nature: input.nature,
       base: input.base === true,
       vol: currentVolume(input.root),
+      ...(typeof input.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input.day) ? { day: input.day } : {}),
     },
     { now: Date.now() },
   )

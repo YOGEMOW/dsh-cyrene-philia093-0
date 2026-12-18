@@ -199,6 +199,7 @@ test('/cyrene 支持中文子命令与帮助', async () => {
       maintenance: {
         syncNow: async () => ({ ok: true, entries: 1 }),
         backupNow: () => ({ ok: true, path: 'C:/snap/2' }),
+        importBilibiliNow: () => ({ ok: true, imported: 2, archived: 1, skipped: false }),
       },
     })
     installCommands(ctx, service, '0.1.0')
@@ -219,6 +220,10 @@ test('/cyrene 支持中文子命令与帮助', async () => {
     const dream = await ctx.defs[0].handler({ rawInput: '整理' })
     assert.equal(dream.kind, 'success')
     assert.match(dream.text, /已启动整理/)
+
+    const bilibili = await ctx.defs[0].handler({ rawInput: '刷B站' })
+    assert.equal(bilibili.kind, 'success')
+    assert.match(bilibili.text, /记忆 2 条/)
 
     const sync = await ctx.defs[0].handler({ rawInput: '同步' })
     assert.equal(sync.kind, 'success')

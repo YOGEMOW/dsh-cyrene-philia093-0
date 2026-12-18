@@ -54,6 +54,18 @@ export const DEFAULTS = {
     intervalMinutes: 30,
     snapshotHour: 3,
     keep: 7
+  },
+  /** 外部日报联动（刷B站 → 余页归档 + 五育记忆）。 */
+  integrations: {
+    bilibili: {
+      enabled: true,
+      reportDir: '',
+      importAfter: '22:00:00',
+      lookbackDays: 7,
+      minTier: '值得看',
+      maxMemoriesPerDay: 2,
+      archiveRaw: true
+    }
   }
 }
 
@@ -96,6 +108,8 @@ export function resolveConfig(raw) {
   const c = raw !== null && typeof raw === 'object' ? raw : {}
   const d = c.dream !== null && typeof c.dream === 'object' ? c.dream : {}
   const b = c.backup !== null && typeof c.backup === 'object' ? c.backup : {}
+  const i = c.integrations !== null && typeof c.integrations === 'object' ? c.integrations : {}
+  const ib = i.bilibili !== null && typeof i.bilibili === 'object' ? i.bilibili : {}
   const a = c.anchor !== null && typeof c.anchor === 'object' ? c.anchor : {}
   return {
     enabled: bool(c.enabled, DEFAULTS.enabled),
@@ -130,6 +144,17 @@ export function resolveConfig(raw) {
       intervalMinutes: Math.round(num(b.intervalMinutes, DEFAULTS.backup.intervalMinutes, 1, 1440)),
       snapshotHour: Math.round(num(b.snapshotHour, DEFAULTS.backup.snapshotHour, 0, 23)),
       keep: Math.round(num(b.keep, DEFAULTS.backup.keep, 1, 60))
+    },
+    integrations: {
+      bilibili: {
+        enabled: bool(ib.enabled, DEFAULTS.integrations.bilibili.enabled),
+        reportDir: typeof ib.reportDir === 'string' ? ib.reportDir.trim() : DEFAULTS.integrations.bilibili.reportDir,
+        importAfter: timeOf(ib.importAfter, DEFAULTS.integrations.bilibili.importAfter),
+        lookbackDays: Math.round(num(ib.lookbackDays, DEFAULTS.integrations.bilibili.lookbackDays, 1, 31)),
+        minTier: ib.minTier === '可以看' ? '可以看' : '值得看',
+        maxMemoriesPerDay: Math.round(num(ib.maxMemoriesPerDay, DEFAULTS.integrations.bilibili.maxMemoriesPerDay, 0, 10)),
+        archiveRaw: bool(ib.archiveRaw, DEFAULTS.integrations.bilibili.archiveRaw)
+      }
     },
     /** 思源镜像（地址/笔记本/token 环境变量名；token 本身不落配置）。 */
     siyuan: resolveSiYuanConfig(c.siyuan)

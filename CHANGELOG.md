@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0] — 2026-12-18
+
+- 新增刷B站日报联动 `integrations.bilibili`：读取 `bili-duty/out/YYYY-MM-DD.md`，
+  原文归档 `余页/刷B站/`，筛选中视频按日期+BV去重后走五育闸门写入日档。
+- 新增 `/cyrene 刷B站`、`memory_bilibili_import` 工具与维护 tick 自动导入；
+  默认最多 2 条/天，失败报告/日志代码块不导入。
+- 测试：216 项。
+
 ## [0.6.10] — 2026-12-14
 
 - 增加预设 id 命名空间守卫：必须以 `cyrene-` 开头，且不得与 DSH 内置预设

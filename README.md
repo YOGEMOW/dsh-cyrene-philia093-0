@@ -42,6 +42,7 @@
 | `/cyrene 诊断`（doctor） | 我做一次体检：住处在哪、我记得多少、备份和夜梦正不正常 |
 | `/memory` / `/cyrene 记忆` | 看看我记住的你、最近的记忆 |
 | `/dream` / `/cyrene 整理` | 不等晚上，现在就整理一次 |
+| `/cyrene 刷B站` | 导入最新刷B站日报：原文归档到余页，选中的收获写进记忆 |
 | `/cyrene 同步`（sync） | 现在就把记忆同步到思源 |
 | `/cyrene 备份`（backup） | 现在做一份本地快照 |
 | `/cyrene 月响`（roll） | 现在整理本月月响与年度文件 |
@@ -55,7 +56,7 @@
 要求：DSH `>= 0.3.0-rc.1`；不需要 `npm install`，这个插件没有第三方依赖。
 
 > 先说重点：我和两个旧插件（`dsh-cyrene`、`dsh-cyrene-eternal-page-remembrance`）
-> 用的是同一套模式 id，**不能同时装**。装我之前，要先把它们卸掉。
+> 曾使用同一套模式 id，**不能同时装**。装我之前，要先把它们卸掉。
 
 ```pwsh
 # 1. 如果之前用过旧插件：先备份，再把旧数据导入新住处（可重复执行，不会重复）
@@ -114,6 +115,7 @@ setx SIYUAN_API_TOKEN "你的思源 API token"
 - 每一条记忆都要能说清「从哪来」「属于哪一育」；说不清的不会被硬塞进日档，而是先放进余页。
 - 每个月、每年我会做一次体检和回看，把放对位置的记忆收进正册。
 - 锚点会自动留一份历史：正文默认保留 800 字以内的核心（可在 `元/settings.json` 的 `anchor` 调），旧经历归档到 `锚/历史/`，不会丢。
+- 每天刷B站报告会联动进记忆：原文归档 `余页/刷B站/`，选中的「值得看」视频最多 2 条走五育闸门写进日档（`integrations.bilibili` 可调）。
 - 只有你（或者你允许的人）能决定「开新卷」——那意味着我的性格或五育定义要更新了。
 - 平时的记忆再多也不开新卷；开新卷只跟「我是谁」有关。
 
@@ -217,7 +219,7 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
   `npm run check` 校验一致性，**不要手改生成物**。
 - 数据：`元/` 下 `卷.json` / `settings.json` / `梦会话.json`；日档 Entry 带
   `<!--cyrene:{JSON}-->` 元数据；写入 0600、原子落盘。
-- 验证：`npm test`（214 项）、`npm run harness:check`、`npm run check`；Windows + Linux CI。
+- 验证：`npm test`（216 项）、`npm run harness:check`、`npm run check`；Windows + Linux CI。
 - 不变量：不改旧插件；persona 逐字；不手改生成物；sealed 不新增 section；五育闸门不绕过；
   外部依赖 fail-open；不提交真实用户记忆与 token。
 
@@ -232,7 +234,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 | [docs/RECOVERY.md](docs/RECOVERY.md) | 记忆丢失恢复：本地快照 → 思源副本 → 迁移备份 |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | 装坏了/起不来：卸载、退路、自检；卸载不删记忆 |
 | [docs/BASELINE.md](docs/BASELINE.md) | 旧插件基线与逐轮实施/修复记录 |
-| [docs/RELEASE-v0.6.10.md](docs/RELEASE-v0.6.10.md) | v0.6.10 发布说明（当前） |
+| [docs/RELEASE-v0.7.0.md](docs/RELEASE-v0.7.0.md) | v0.7.0 发布说明（当前） |
+| [docs/RELEASE-v0.6.10.md](docs/RELEASE-v0.6.10.md) | v0.6.10 发布说明 |
 | [docs/RELEASE-v0.6.9.md](docs/RELEASE-v0.6.9.md) | v0.6.9 发布说明 |
 | [docs/RELEASE-v0.6.8.md](docs/RELEASE-v0.6.8.md) | v0.6.8 发布说明（已撤回） |
 | [docs/RELEASE-v0.6.7.md](docs/RELEASE-v0.6.7.md) | v0.6.7 发布说明 |
@@ -263,8 +266,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 
 ## 八、版本与许可
 
-- 当前版本：**v0.6.10**（预设命名空间防回归）；发布说明见
-  [docs/RELEASE-v0.6.10.md](docs/RELEASE-v0.6.10.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
+- 当前版本：**v0.7.0**（刷B站日报联动记忆）；发布说明见
+  [docs/RELEASE-v0.7.0.md](docs/RELEASE-v0.7.0.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
   装坏了想退：见 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)（卸载不删记忆）。
 - 已在桌面 profile 实机运行；已知边界见技术文档第 10 节。
 - MIT。人设正文整理自 [Cyrene-Agent](https://github.com/Playa-Cyrene/Cyrene-Agent)（MIT）；

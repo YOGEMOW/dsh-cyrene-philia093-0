@@ -332,6 +332,24 @@ export function createMemoryTools(service) {
     },
   })
 
+  const memoryBilibiliImport = stringTool({
+    name: 'memory_bilibili_import',
+    description: '导入刷B站日报：原文归档到余页/刷B站，筛出值得看的视频收获，按日期+BV去重后走五育闸门写入记忆。',
+    parameters: {
+      type: 'object',
+      properties: {
+        force: { type: 'boolean', description: '忽略 importAfter 时间限制，立即导入' },
+      },
+    },
+    run: (args) => {
+      const run = service?.maintenance?.importBilibiliNow
+      if (typeof run !== 'function') return '刷B站联动未安装。'
+      const result = run({ force: args?.force === true })
+      if (result.ok !== true) return `刷B站导入有错误：${(result.errors ?? []).join('；') || '未知原因'}`
+      return `刷B站导入：记忆 ${result.imported ?? 0} 条｜原始归档 ${result.archived ?? 0} 篇${result.skipped === true ? '（未找到日报）' : ''}。`
+    },
+  })
+
   const memoryPending = stringTool({
     name: 'memory_pending',
     description: '列出待定区（五育闸门未过的记忆），以及每条还差什么；月检/年检时先看这里。',
@@ -401,6 +419,7 @@ export function createMemoryTools(service) {
     memoryLink,
     memoryAnchor,
     memoryFs,
+    memoryBilibiliImport,
     memoryPending,
     memoryPromote,
     remember,
