@@ -341,10 +341,10 @@ export function createMemoryTools(service) {
         force: { type: 'boolean', description: '忽略 importAfter 时间限制，立即导入' },
       },
     },
-    run: (args) => {
+    run: async (args) => {
       const run = service?.maintenance?.importBilibiliNow
       if (typeof run !== 'function') return '刷B站联动未安装。'
-      const result = run({ force: args?.force === true })
+      const result = await run({ force: args?.force === true })
       if (result.ok !== true) return `刷B站导入有错误：${(result.errors ?? []).join('；') || '未知原因'}`
       return `刷B站导入：记忆 ${result.imported ?? 0} 条｜原始归档 ${result.archived ?? 0} 篇${result.skipped === true ? '（未找到日报）' : ''}。`
     },

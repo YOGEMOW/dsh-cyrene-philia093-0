@@ -124,7 +124,10 @@ export function installMaintenance(ctx, service, rawSiyuan) {
     if (siyuan.enabled !== true) return { ok: true, skipped: true }
     try {
       const entries = loadEntries(root).entries.filter((entry) => entry?.sync !== false)
+      const isBilibiliEntry = (entry) => Array.isArray(entry?.src_ids)
+        && entry.src_ids.some((id) => String(id).startsWith('bilibili:'))
       const recent = entries.filter((entry) => {
+        if (isBilibiliEntry(entry)) return true
         if (typeof entry?.day !== 'string') return false
         const cut = new Date(Date.now() - ENTRY_SYNC_DAYS * 86400000).toISOString().slice(0, 10)
         return entry.day >= cut
@@ -216,11 +219,12 @@ export function installMaintenance(ctx, service, rawSiyuan) {
     }
   }
 
-  /** 手动立即导入刷B站日报（/cyrene 刷B站 或 工具）。 */
-  const importBilibiliNow = (options = {}) => {
+  /** 手动立即导入刷B站日报（/cyrene 刷B站 或 工具）。导入后立即再镜像一次。 */
+  const importBilibiliNow = async (options = {}) => {
     const result = importBilibili(root, cfg?.integrations?.bilibili, options)
     if (result.imported > 0 || result.archived > 0) {
       metaLog('维护.log', `bilibili manual imported=${result.imported} archived=${result.archived} days=${result.days.join(',') || '-'}`)
+      await runMirror()
     }
     return result
   }
@@ -239,9 +243,18 @@ export function installMaintenance(ctx, service, rawSiyuan) {
     return result
   }
 
-  /** 一起跑：镜像 + 快照 + 月度体检/滚动。 */
+  /** 一起跑：刷B站导入 + 镜像 + 快照 + 月度体检/滚动。 */
   const runOnce = async (reason = 'tick') => {
     const started = Date.now()
+    let bilibili = null
+    try {
+      bilibili = importBilibili(root, cfg?.integrations?.bilibili)
+      if (bilibili.imported > 0 || bilibili.archived > 0) {
+        metaLog('维护.log', `bilibili imported=${bilibili.imported} archived=${bilibili.archived} days=${bilibili.days.join(',') || '-'}`)
+      }
+    } catch (error) {
+      metaLog('维护.log', `bilibili failed ${error instanceof Error ? error.message : String(error)}`)
+    }
     const mirror = await runMirror()
     const backup = runBackup()
     let monthly = null
@@ -252,15 +265,6 @@ export function installMaintenance(ctx, service, rawSiyuan) {
       rolling = rollCalendars(root, entries)
     } catch (error) {
       metaLog('维护.log', `audit/roll failed ${error instanceof Error ? error.message : String(error)}`)
-    }
-    let bilibili = null
-    try {
-      bilibili = importBilibili(root, cfg?.integrations?.bilibili)
-      if (bilibili.imported > 0 || bilibili.archived > 0) {
-        metaLog('维护.log', `bilibili imported=${bilibili.imported} archived=${bilibili.archived} days=${bilibili.days.join(',') || '-'}`)
-      }
-    } catch (error) {
-      metaLog('维护.log', `bilibili failed ${error instanceof Error ? error.message : String(error)}`)
     }
     try {
       const blocks = []

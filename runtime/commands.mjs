@@ -282,7 +282,7 @@ export function commandDefinitions(scope, service, pluginVersion = VERSION) {
         if (parsed.action === 'bilibili') {
           const run = service?.maintenance?.importBilibiliNow
           if (typeof run !== 'function') return { kind: 'error', text: '刷B站联动未安装。' }
-          const result = run({ force: true })
+          const result = await run({ force: true })
           return result.ok === true
             ? { kind: 'success', text: `刷B站导入：记忆 ${result.imported ?? 0} 条｜原始归档 ${result.archived ?? 0} 篇${result.skipped === true ? '（未找到日报）' : ''}。` }
             : { kind: 'error', text: `刷B站导入有错误：${(result.errors ?? []).join('；') || '未知原因'}` }

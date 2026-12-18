@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.1] — 2026-12-18
+
+- 刷B站联动接入思源同步修复：维护 tick 先导入再镜像；Bilibili 来源条目不受近 3 天
+  镜像窗口限制；手动导入后立即镜像。
+- 测试：216 项。
+
 ## [0.7.0] — 2026-12-18
 
 - 新增刷B站日报联动 `integrations.bilibili`：读取 `bili-duty/out/YYYY-MM-DD.md`，
