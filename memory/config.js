@@ -150,7 +150,7 @@ export function resolveConfig(raw) {
         enabled: bool(ib.enabled, DEFAULTS.integrations.bilibili.enabled),
         reportDir: typeof ib.reportDir === 'string' ? ib.reportDir.trim() : DEFAULTS.integrations.bilibili.reportDir,
         importAfter: timeOf(ib.importAfter, DEFAULTS.integrations.bilibili.importAfter),
-        lookbackDays: Math.round(num(ib.lookbackDays, DEFAULTS.integrations.bilibili.lookbackDays, 1, 31)),
+        lookbackDays: Math.round(num(ib.lookbackDays, DEFAULTS.integrations.bilibili.lookbackDays, 1, 365)),
         minTier: ib.minTier === '可以看' ? '可以看' : '值得看',
         maxMemoriesPerDay: Math.round(num(ib.maxMemoriesPerDay, DEFAULTS.integrations.bilibili.maxMemoriesPerDay, 0, 10)),
         archiveRaw: bool(ib.archiveRaw, DEFAULTS.integrations.bilibili.archiveRaw)

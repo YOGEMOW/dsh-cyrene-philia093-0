@@ -42,7 +42,7 @@
 | `/cyrene 诊断`（doctor） | 我做一次体检：住处在哪、我记得多少、备份和夜梦正不正常 |
 | `/memory` / `/cyrene 记忆` | 看看我记住的你、最近的记忆 |
 | `/dream` / `/cyrene 整理` | 不等晚上，现在就整理一次 |
-| `/cyrene 刷B站` | 导入最新刷B站日报：原文归档到余页，选中的收获写进记忆 |
+| `/cyrene 刷B站` / `/cyrene 刷B站 全部` | 导入最新刷B站日报；加「全部」回填历史并同步思源 |
 | `/cyrene 同步`（sync） | 现在就把记忆同步到思源 |
 | `/cyrene 备份`（backup） | 现在做一份本地快照 |
 | `/cyrene 月响`（roll） | 现在整理本月月响与年度文件 |
@@ -219,7 +219,7 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
   `npm run check` 校验一致性，**不要手改生成物**。
 - 数据：`元/` 下 `卷.json` / `settings.json` / `梦会话.json`；日档 Entry 带
   `<!--cyrene:{JSON}-->` 元数据；写入 0600、原子落盘。
-- 验证：`npm test`（216 项）、`npm run harness:check`、`npm run check`；Windows + Linux CI。
+- 验证：`npm test`（217 项）、`npm run harness:check`、`npm run check`；Windows + Linux CI。
 - 不变量：不改旧插件；persona 逐字；不手改生成物；sealed 不新增 section；五育闸门不绕过；
   外部依赖 fail-open；不提交真实用户记忆与 token。
 
@@ -234,7 +234,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 | [docs/RECOVERY.md](docs/RECOVERY.md) | 记忆丢失恢复：本地快照 → 思源副本 → 迁移备份 |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | 装坏了/起不来：卸载、退路、自检；卸载不删记忆 |
 | [docs/BASELINE.md](docs/BASELINE.md) | 旧插件基线与逐轮实施/修复记录 |
-| [docs/RELEASE-v0.7.3.md](docs/RELEASE-v0.7.3.md) | v0.7.3 发布说明（当前） |
+| [docs/RELEASE-v0.7.4.md](docs/RELEASE-v0.7.4.md) | v0.7.4 发布说明（当前） |
+| [docs/RELEASE-v0.7.3.md](docs/RELEASE-v0.7.3.md) | v0.7.3 发布说明 |
 | [docs/RELEASE-v0.7.2.md](docs/RELEASE-v0.7.2.md) | v0.7.2 发布说明（已调整） |
 | [docs/RELEASE-v0.7.1.md](docs/RELEASE-v0.7.1.md) | v0.7.1 发布说明 |
 | [docs/RELEASE-v0.7.0.md](docs/RELEASE-v0.7.0.md) | v0.7.0 发布说明 |
@@ -269,8 +270,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 
 ## 八、版本与许可
 
-- 当前版本：**v0.7.3**（总设置页内的联动卡片）；发布说明见
-  [docs/RELEASE-v0.7.3.md](docs/RELEASE-v0.7.3.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
+- 当前版本：**v0.7.4**（刷B站历史回填）；发布说明见
+  [docs/RELEASE-v0.7.4.md](docs/RELEASE-v0.7.4.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
   装坏了想退：见 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)（卸载不删记忆）。
 - 已在桌面 profile 实机运行；已知边界见技术文档第 10 节。
 - MIT。人设正文整理自 [Cyrene-Agent](https://github.com/Playa-Cyrene/Cyrene-Agent)（MIT）；

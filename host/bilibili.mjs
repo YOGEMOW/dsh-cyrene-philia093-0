@@ -60,14 +60,38 @@ export function parseBiliReport(text) {
   const flush = () => {
     if (current === null) return
     const fields = {}
-    for (const line of current.lines) {
-      const match = /^\s*-\s*(?:\*\*)?([^：:]+?)(?:\*\*)?\s*[：:]\s*(.*)$/.exec(line)
-      if (match === null) continue
-      const key = cleanField(match[1])
-      if (!(key in fields)) fields[key] = cleanField(match[2])
+    const extras = []
+    let standaloneTitle = ''
+    const put = (piece) => {
+      const clean = cleanField(piece)
+      const match = /^([^：:]+?)\s*[：:]\s*(.*)$/.exec(clean)
+      if (match === null) {
+        if (clean !== '' && !clean.startsWith('-') && !clean.startsWith('#')) extras.push(clean)
+        return
+      }
+      const rawKey = cleanField(match[1])
+      const key = rawKey === '我的一句话' ? '一句话' : rawKey === '播放' ? '播放量' : rawKey
+      if (!['标题', 'UP', '链接', '播放量', '档位', '为什么值得', '一句话'].includes(key)) return
+      const value = cleanField(match[2])
+      if (value !== '' && !(key in fields)) fields[key] = value
     }
-    const title = fields['标题'] ?? ''
-    const tier = fields['档位'] ?? ''
+    for (const line of current.lines) {
+      const trimmed = line.trim()
+      if (trimmed === '') continue
+      // Dec-05 等旧格式把多个字段写成一行：**标题**：… / **UP**：… / **档位**：…
+      const pieces = trimmed.split(/\s+[/｜]\s+/).map((piece) => piece.trim()).filter(Boolean)
+      if (pieces.length > 1 && pieces.some((piece) => /[：:]/.test(piece))) {
+        for (const piece of pieces) put(piece)
+        continue
+      }
+      put(trimmed)
+      if (fields['标题'] === undefined) {
+        const bold = /^\*\*(.+?)\*\*$/.exec(trimmed)
+        if (bold !== null) standaloneTitle = cleanField(bold[1])
+      }
+    }
+    const title = fields['标题'] ?? standaloneTitle
+    const tier = fields['档位'] ?? (title !== '' ? '值得看' : '')
     if (title !== '' && tier !== '') {
       sections.push({
         bv: current.bv,
@@ -76,7 +100,7 @@ export function parseBiliReport(text) {
         link: fields['链接'] ?? `https://www.bilibili.com/video/${current.bv}`,
         playback: fields['播放量'] ?? '',
         tier,
-        why: fields['为什么值得'] ?? '',
+        why: fields['为什么值得'] ?? extras[0] ?? '',
         oneLine: fields['一句话'] ?? '',
       })
     }
@@ -160,7 +184,7 @@ export function importBilibili(root, cfg = {}, options = {}) {
   }
   const minRank = TIER_RANK[cfg.minTier] ?? TIER_RANK['值得看']
   const max = Math.max(0, Number(cfg.maxMemoriesPerDay ?? 2))
-  const lookback = Math.max(1, Math.min(31, Number(cfg.lookbackDays ?? 7)))
+  const lookback = Math.max(1, Math.min(365, Number(options.lookbackDays ?? cfg.lookbackDays ?? 7)))
   const after = typeof cfg.importAfter === 'string' ? cfg.importAfter : ''
   const state = loadState(root)
   let changed = false

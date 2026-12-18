@@ -89,6 +89,35 @@ test('刷B站：解析忽略代码块，过滤档位，归档原文并按日写�
   }
 })
 
+test('刷B站：兼容旧日报格式（无档位行、内联字段、我的一句话）', () => {
+  const old = `# B 站日报 · 2026-10-18
+
+### BV1yVJz6vEe3
+
+**dsh-session-cleanup_介绍_1080p**
+UP：周默myth ｜ 链接：https://www.bilibili.com/video/BV1yVJz6vEe3 ｜ 播放：145
+
+为什么值得：把失忆症写进产品设计。
+
+一句话：先查再写。
+`
+  const items = parseBiliReport(old)
+  assert.equal(items.length, 1)
+  assert.equal(items[0].bv, 'BV1yVJz6vEe3')
+  assert.equal(items[0].title, 'dsh-session-cleanup_介绍_1080p')
+  assert.equal(items[0].tier, '值得看')
+  const inline = parseBiliReport(`## 2026-12-05
+
+### BV1bEkxz5Ez1
+**标题**：翁法罗斯剧情我觉得烂尾了 / **UP**：丶花吻在上 / **链接**：https://b23.tv/BV1bEkxz5Ez1 / **档位**：值得看
+四分钟的个人观感，论点很集中。
+`)
+  assert.equal(inline.length, 1)
+  assert.equal(inline[0].title, '翁法罗斯剧情我觉得烂尾了')
+  assert.equal(inline[0].up, '丶花吻在上')
+  assert.equal(inline[0].tier, '值得看')
+})
+
 test('刷B站：no report / failed report 不写入', () => {
   const { dir, root, out } = setup('# 刷B站 · 2026-12-18 —— 这一轮没写出报告\\n\\n没有内容\\n')
   try {
