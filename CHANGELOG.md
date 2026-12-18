@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.6] — 2026-12-18
+
+- 子 agent 会话不再进入夜梦：按 origin=subagent / parentSession / delegationDepth 排除，
+  不登记、不排程、不出现在面板列表，旧脏登记不再保留日程。
+- 测试：217 项。
+
 ## [0.7.5] — 2026-12-18
 
 - 修复夜梦会话列表丢失「日常-昔涟聊天」：旧会话 header 仍为 standard 时按登记表保留。

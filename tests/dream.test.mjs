@@ -255,6 +255,7 @@ test('列表富化：标题/工作区/未登记会话', async () => {
           { header: { id: 'sess-1', createdAt: 111, cwd: 'E:\\work\\proj', agentPreset: 'cyrene-chat' }, live: true },
           { header: { id: 'sess-2', createdAt: 222, cwd: 'E:\\work\\other', agentPreset: 'cyrene-work' }, live: false },
           { header: { id: 'sess-old', createdAt: 100, cwd: 'E:\\work\\old', agentPreset: 'standard' }, live: false },
+          { header: { id: 'sess-sub', createdAt: 333, cwd: 'E:\\work\\proj', agentPreset: 'cyrene-work', origin: 'subagent', parentSession: 'sess-1', delegationDepth: 1 }, live: true },
         ]
       },
       async readTitleSnapshots(ids) {
@@ -285,6 +286,7 @@ test('列表富化：标题/工作区/未登记会话', async () => {
     const old = list.find((item) => item.id === 'sess-old')
     assert.equal(old.title, '日常-昔涟聊天')
     assert.equal(old.registered, true, '旧会话即使 header 仍是 standard，也要按登记表展示')
+    assert.equal(list.some((item) => item.id === 'sess-sub'), false, '已结束/子 agent 会话不应进入夜梦列表')
     assert.equal(list.some((item) => item.id === 'session-gone'), false, 'DSH 里已删除的会话不再展示')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })

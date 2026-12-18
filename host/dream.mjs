@@ -91,7 +91,14 @@ export function installDream(ctx, service) {
       return ''
     }
   }
-  const allowed = (agent) => Array.isArray(cfg.injectPresets) && cfg.injectPresets.includes(presetOf(agent))
+  const isSubagentHeader = (header) => {
+    if (header === null || typeof header !== 'object') return false
+    return header.origin === 'subagent'
+      || (typeof header.parentSession === 'string' && header.parentSession !== '')
+      || Number(header.delegationDepth ?? 0) > 0
+  }
+  const allowed = (agent) => !isSubagentHeader(agent?.session?.header ?? {})
+    && Array.isArray(cfg.injectPresets) && cfg.injectPresets.includes(presetOf(agent))
 
   /** 取 schedule 服务（没有就跳过）。 */
   const scheduleService = () => {
@@ -160,6 +167,7 @@ export function installDream(ctx, service) {
       if (!Array.isArray(list)) return []
       return list
         .filter((agent) => {
+          if (isSubagentHeader(agent?.session?.header ?? {})) return false
           try {
             return cfg.injectPresets.includes(String(registry?.composedPreset(agent.ctx) ?? ''))
           } catch {
@@ -229,7 +237,7 @@ export function installDream(ctx, service) {
   const desiredScheduleIds = () => {
     const enrolled = loadDreamSessions(root)
     return Object.entries(enrolled.sessions ?? {})
-      .filter(([, entry]) => entry?.enabled !== false)
+      .filter(([, entry]) => entry?.enabled !== false && !/^<(system-reminder|available_skills)>/i.test(String(entry?.lastUserText ?? '').trim()))
       .map(([sid]) => sid)
   }
 
@@ -569,7 +577,11 @@ export function installDream(ctx, service) {
     // 除了活会话/登记表，也把旧日程与最近会话带出来，避免面板一开始是空的。
     const ids = new Set([
       ...liveIds,
-      ...Object.keys(enrolled.sessions ?? {}),
+      ...Object.keys(enrolled.sessions ?? {}).filter((sid) => {
+        // 旧版本曾把子 agent 的 system-reminder 写进登记表；这种脏条目不再展示。
+        const entry = enrolled.sessions?.[sid]
+        return !/^<(system-reminder|available_skills)>/i.test(String(entry?.lastUserText ?? '').trim())
+      }),
       ...Object.keys(state.schedules ?? {}),
       ...(state.lastCyreneSessionId !== '' ? [state.lastCyreneSessionId] : []),
     ])
@@ -602,6 +614,7 @@ export function installDream(ctx, service) {
       const allRecords = Array.isArray(records) ? records : []
       const allById = new Map(allRecords.map((record) => [String(record.header.id), record]))
       const cyrene = allRecords.filter((record) => {
+        if (isSubagentHeader(record?.header ?? {})) return false
         const preset = String(record?.header?.agentPreset ?? '')
         return preset !== '' && cfg.injectPresets.includes(preset)
       })
@@ -620,6 +633,7 @@ export function installDream(ctx, service) {
       const merged = new Map()
       for (const item of base) {
         const record = allById.get(item.id)
+        if (isSubagentHeader(record?.header ?? {})) continue
         // 登记表/旧日程里可能有已经被删除的会话：DSH 的会话清单里找不到就不再展示。
         // 注意：旧会话的 header.agentPreset 可能仍是 standard/chat，但登记表里是昔涟会话，仍需展示。
         if (item.live !== true && record === undefined) continue
