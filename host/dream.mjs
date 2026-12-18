@@ -76,6 +76,13 @@ export function installDream(ctx, service) {
     return core.length > 8 ? `${core.slice(0, 8)}…` : core
   }
 
+  const displayText = (value) => {
+    const text = typeof value === 'string' ? value.trim() : ''
+    return /^<(system-reminder|available_skills)>/i.test(text) || /^Current runtime context/i.test(text) || /^Time sampled/i.test(text)
+      ? ''
+      : text
+  }
+
   /** 会话标题（会话标题服务；拿不到就空串）。 */
   const titleOf = (agent) => {
     try {
@@ -476,7 +483,10 @@ export function installDream(ctx, service) {
         }
         return handleTrigger(decision, messages, markerMsg, sessionId)
       }
-      const lastUser = [...messages].reverse().find((message) => textOf(message) !== '')
+      const lastUser = [...messages].reverse().find((message) => {
+        const text = textOf(message).trim()
+        return text !== '' && !/^<(system-reminder|available_skills)>/i.test(text) && !/^Current runtime context/i.test(text) && !/^Time sampled/i.test(text)
+      })
       touchDreamSession(root, sessionId, {
         preset: presetOf(agent),
         title: titleOf(agent),
@@ -572,7 +582,7 @@ export function installDream(ctx, service) {
         enabled: isDreamEnabled(enrolled, sid),
         scheduled: state.schedules?.[sid] !== undefined,
         lastActiveAt: Number(entry.lastActiveAt ?? entry.createdAt ?? 0),
-        lastUserText: typeof entry.lastUserText === 'string' ? entry.lastUserText : '',
+        lastUserText: displayText(entry.lastUserText),
         title: typeof entry.title === 'string' ? entry.title : '',
         cwd: typeof entry.cwd === 'string' ? entry.cwd : '',
         createdAt: Number(entry.createdAt ?? 0),
@@ -589,11 +599,12 @@ export function installDream(ctx, service) {
       const query = ctx.get('sessionQuery')
       if (query === null || typeof query !== 'object' || typeof query.listSessions !== 'function') return base
       const records = await query.listSessions()
-      const cyrene = (Array.isArray(records) ? records : []).filter((record) => {
+      const allRecords = Array.isArray(records) ? records : []
+      const allById = new Map(allRecords.map((record) => [String(record.header.id), record]))
+      const cyrene = allRecords.filter((record) => {
         const preset = String(record?.header?.agentPreset ?? '')
         return preset !== '' && cfg.injectPresets.includes(preset)
       })
-      const byId = new Map(cyrene.map((record) => [String(record.header.id), record]))
       const ids = [...new Set([...base.map((item) => item.id), ...cyrene.map((record) => String(record.header.id))])].slice(0, 40)
       const titles = new Map()
       try {
@@ -608,12 +619,14 @@ export function installDream(ctx, service) {
       const enrolled = loadDreamSessions(root)
       const merged = new Map()
       for (const item of base) {
-        const record = byId.get(item.id)
+        const record = allById.get(item.id)
         // 登记表/旧日程里可能有已经被删除的会话：DSH 的会话清单里找不到就不再展示。
+        // 注意：旧会话的 header.agentPreset 可能仍是 standard/chat，但登记表里是昔涟会话，仍需展示。
         if (item.live !== true && record === undefined) continue
         merged.set(item.id, {
           ...item,
           live: item.live || record?.live === true,
+          lastUserText: displayText(item.lastUserText),
           title: titles.get(item.id) ?? item.title ?? '',
           cwd: item.cwd || String(record?.header?.cwd ?? ''),
           createdAt: item.createdAt || Number(record?.header?.createdAt ?? 0),
@@ -631,7 +644,7 @@ export function installDream(ctx, service) {
           enabled: false,
           scheduled: state.schedules?.[sid] !== undefined,
           lastActiveAt: Number(record.header.createdAt) || 0,
-          lastUserText: typeof entry.lastUserText === 'string' ? entry.lastUserText : '',
+          lastUserText: displayText(entry.lastUserText),
           title: titles.get(sid) ?? (typeof entry.title === 'string' ? entry.title : ''),
           cwd: String(record.header.cwd ?? entry.cwd ?? ''),
           createdAt: Number(record.header.createdAt) || 0,

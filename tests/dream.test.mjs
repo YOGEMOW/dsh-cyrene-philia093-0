@@ -254,17 +254,19 @@ test('列表富化：标题/工作区/未登记会话', async () => {
         return [
           { header: { id: 'sess-1', createdAt: 111, cwd: 'E:\\work\\proj', agentPreset: 'cyrene-chat' }, live: true },
           { header: { id: 'sess-2', createdAt: 222, cwd: 'E:\\work\\other', agentPreset: 'cyrene-work' }, live: false },
+          { header: { id: 'sess-old', createdAt: 100, cwd: 'E:\\work\\old', agentPreset: 'standard' }, live: false },
         ]
       },
       async readTitleSnapshots(ids) {
         return ids.map((id) => ({
           sessionId: id,
           status: 'fulfilled',
-          value: { title: { title: id === 'sess-1' ? '首轮对话' : '另一段记忆' } },
+          value: { title: { title: id === 'sess-1' ? '首轮对话' : id === 'sess-old' ? '日常-昔涟聊天' : '另一段记忆' } },
         }))
       },
     }
     setDreamEnabled(root, 'session-gone', true)
+    setDreamEnabled(root, 'sess-old', true)
     const service = serviceFor(root)
     const ctx = fakeCtx({ sessionQuery: query, sessionTitle: { get: () => ({ title: '本地标题' }) } })
     installDream(ctx, service)
@@ -280,6 +282,9 @@ test('列表富化：标题/工作区/未登记会话', async () => {
     assert.equal(other.registered, false)
     assert.equal(other.title, '另一段记忆')
     assert.equal(other.enabled, false)
+    const old = list.find((item) => item.id === 'sess-old')
+    assert.equal(old.title, '日常-昔涟聊天')
+    assert.equal(old.registered, true, '旧会话即使 header 仍是 standard，也要按登记表展示')
     assert.equal(list.some((item) => item.id === 'session-gone'), false, 'DSH 里已删除的会话不再展示')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
