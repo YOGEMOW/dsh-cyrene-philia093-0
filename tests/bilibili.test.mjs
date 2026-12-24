@@ -118,6 +118,30 @@ UP：周默myth ｜ 链接：https://www.bilibili.com/video/BV1yVJz6vEe3 ｜ 播
   assert.equal(inline[0].tier, '值得看')
 })
 
+test('刷B站：只有可以看时仍归档原文，只是不写记忆', () => {
+  const onlyCan = `## 2026-12-23
+
+### BV1LSUyztEjo
+**标题**：冬至夜最长，我荡着秋千把《昔涟》唱给你听
+**UP**：小音鲸哦
+**链接**：https://www.bilibili.com/video/BV1LSUyztEjo
+**档位**：可以看
+**为什么值得**：冬至夜听刚好。
+**自己的一句话**：晚安曲。
+`
+  const { dir, root, out } = setup(onlyCan)
+  try {
+    const now = new Date(2026, 11, 18, 23, 40, 0).getTime()
+    const result = importBilibili(root, config(out), { now })
+    assert.equal(result.archived, 1)
+    assert.equal(result.imported, 0)
+    assert.equal(fs.existsSync(path.join(root, '余页', '刷B站', '2026', '12', '2026-12-18.md')), true)
+    assert.equal(readDay(root, '2026-12-18').entries.length, 0)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('刷B站：no report / failed report 不写入', () => {
   const { dir, root, out } = setup('# 刷B站 · 2026-12-18 —— 这一轮没写出报告\\n\\n没有内容\\n')
   try {

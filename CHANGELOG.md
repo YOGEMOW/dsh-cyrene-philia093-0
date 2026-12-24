@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.7] — 2026-12-24
+
+- 刷B站：没有命中 `minTier` 的日报也归档原日报，只跳过记忆写入（修复 12-23 只有「可以看」时整页空白）。
+- 测试：218 项。
+
 ## [0.7.6] — 2026-12-18
 
 - 子 agent 会话不再进入夜梦：按 origin=subagent / parentSession / delegationDepth 排除，

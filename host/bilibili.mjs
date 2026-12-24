@@ -196,8 +196,9 @@ export function importBilibili(root, cfg = {}, options = {}) {
     const file = path.join(reportDir, `${date}.md`)
     if (!fs.existsSync(file)) continue
     const raw = readTextSafe(file)
-    const items = parseBiliReport(raw).filter((item) => (TIER_RANK[item.tier] ?? 0) >= minRank)
-    if (items.length === 0) continue
+    const allItems = parseBiliReport(raw)
+    if (allItems.length === 0) continue
+    const items = allItems.filter((item) => (TIER_RANK[item.tier] ?? 0) >= minRank)
     result.days.push(date)
     if (cfg.archiveRaw !== false) {
       const rel = ['余页', '刷B站', date.slice(0, 4), date.slice(5, 7), `${date}.md`]
