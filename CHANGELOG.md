@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0] — 2026-12-27
+
+- 适配 DSH 0.4.0-rc.1：从安装的 presets 重新生成 standard/cordis base 快照，移除旧
+  workflow/delegation 行并纳入 progress-updates；重新生成 cordis.patch.yml。
+- 新增 engines.dsh: ^0.4.0-rc.1，更新 harnessVersion 与文档要求。
+- 测试：219 项。
+
 ## [0.7.7] — 2026-12-24
 
 - 刷B站：没有命中 `minTier` 的日报也归档原日报，只跳过记忆写入（修复 12-23 只有「可以看」时整页空白）。

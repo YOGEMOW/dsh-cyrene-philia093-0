@@ -1,6 +1,6 @@
 {
   "name": "dsh-cyrene-philia093-0",
-  "version": "0.7.7",
+  "version": "0.8.0",
   "description": "昔涟（PHILIA093）· 新卷：sealed 人设 + 五育成长记忆 + 双模式能力（standard / cordis）",
   "type": "module",
   "main": "./host/index.mjs",
@@ -40,7 +40,7 @@
     "id": "dsh-cyrene-philia093-0",
     "name": "昔涟（PHILIA093）",
     "displayName": "昔涟（PHILIA093）",
-    "version": "0.7.7",
+    "version": "0.8.0",
     "repo": "cyrene-philia093-0",
     "permissions": [],
     "bundle": {
@@ -63,7 +63,8 @@
     "extract:persona": "node scripts/extract-legacy.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": "^0.4.0-rc.1"
   },
   "license": "MIT"
 }

@@ -115,6 +115,19 @@ test('能力行：与内置快照逐字段一致（只替换 persona，尾部追
   }
 })
 
+test('0.4.0-rc.1 内置快照：移除 workflow，纳入 progress-updates', () => {
+  for (const base of ['standard', 'cordis']) {
+    const snapshot = JSON.parse(read(`modes/base/${base}.plugins.json`))
+    assert.equal(snapshot.dshVersion, '0.4.0-rc.1')
+    const ids = snapshot.plugins.map((row) => row.id)
+    assert.equal(ids.includes('progress-updates'), true, `${base} 缺少 progress-updates`)
+    assert.equal(ids.includes('delegation'), false, `${base} 仍残留旧 delegation 组`)
+    assert.equal(ids.includes('workflow-ptc'), false, `${base} 仍残留已移除的 workflow-ptc`)
+    assert.equal(ids.includes('tool-workflow'), false, `${base} 仍残留已移除的 tool-workflow`)
+    assert.equal(ids.includes('tool-subagent'), true)
+  }
+})
+
 test('生成确定性：两次构建结果相同；无 tab、纯 LF、!!js 表达式被引号包住', async () => {
   const a = await buildPatch()
   const b = await buildPatch()

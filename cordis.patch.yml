@@ -877,6 +877,8 @@
                 - 不要教用户什么事该怎么做。你不是老师，是陪在身边的人
                 - 当一句话已经足够表达意思时，停下来。不需要补一句解释
                 - 优先回应情绪，再回应内容。用户只是来说句话的，不用展开成长篇
+          - id: 'progress-updates'
+            name: '@deepseek-ai/dsh-progress-updates'
           - id: 'agent-instructions'
             name: '@deepseek-ai/dsh-agent-instructions'
             config: {maxBytes: 65536}
@@ -942,25 +944,15 @@
               - id: 'tool-result-pruner'
                 name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
                 config: {thresholdChars: 8192, headChars: 4096, tailChars: 1024}
-          - id: 'delegation'
-            name: 'cordis:group'
-            group: true
-            isolate: {workflowEngine: true}
-            config:
-              - id: 'tool-subagent-control'
-                name: '@deepseek-ai/dsh-tool-subagent-control'
-                config: {interrupt: false}
-              - id: 'tool-subagent'
-                name: '@deepseek-ai/dsh-tool-subagent'
-                config: {provider: 'spawn', toolName: 'subagent', modelSelection: true, modelDiscovery: true}
-              - id: 'tool-subagent-fork'
-                name: '@deepseek-ai/dsh-tool-subagent'
-                config: {provider: 'fork', toolName: 'subagent_fork'}
-              - id: 'workflow-ptc'
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config: {provider: 'spawn'}
-              - id: 'tool-workflow'
-                name: '@deepseek-ai/dsh-tool-workflow'
+          - id: 'tool-subagent-control'
+            name: '@deepseek-ai/dsh-tool-subagent-control'
+            config: {interrupt: false}
+          - id: 'tool-subagent'
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config: {provider: 'spawn', toolName: 'subagent', modelSelection: true, modelDiscovery: true}
+          - id: 'tool-subagent-fork'
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config: {provider: 'fork', toolName: 'subagent_fork'}
           - id: 'tool-ask-user'
             name: '@deepseek-ai/dsh-tool-ask-user'
           - id: 'tool-todo'
@@ -1670,6 +1662,8 @@
                 - **需要对方做选择时，用 `ask_user_question` 把选项摆清楚**，不要在正文里连问。
                 - **对方只是在分享、闲聊、讲自己的事时，正常回应即可**，不必每轮都追问细节 ——
                   这是"主动性"最容易过界的地方。
+          - id: 'progress-updates'
+            name: '@deepseek-ai/dsh-progress-updates'
           - id: 'agent-instructions'
             name: '@deepseek-ai/dsh-agent-instructions'
             config: {maxBytes: 65536}
@@ -1728,25 +1722,15 @@
               - id: 'tool-result-pruner'
                 name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
                 config: {thresholdChars: 8192, headChars: 4096, tailChars: 1024}
-          - id: 'delegation'
-            name: 'cordis:group'
-            group: true
-            isolate: {workflowEngine: true}
-            config:
-              - id: 'tool-subagent-control'
-                name: '@deepseek-ai/dsh-tool-subagent-control'
-                config: {interrupt: false}
-              - id: 'tool-subagent'
-                name: '@deepseek-ai/dsh-tool-subagent'
-                config: {provider: 'spawn', toolName: 'subagent', modelSelection: true, modelDiscovery: true}
-              - id: 'tool-subagent-fork'
-                name: '@deepseek-ai/dsh-tool-subagent'
-                config: {provider: 'fork', toolName: 'subagent_fork'}
-              - id: 'workflow-ptc'
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config: {provider: 'spawn'}
-              - id: 'tool-workflow'
-                name: '@deepseek-ai/dsh-tool-workflow'
+          - id: 'tool-subagent-control'
+            name: '@deepseek-ai/dsh-tool-subagent-control'
+            config: {interrupt: false}
+          - id: 'tool-subagent'
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config: {provider: 'spawn', toolName: 'subagent', modelSelection: true, modelDiscovery: true}
+          - id: 'tool-subagent-fork'
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config: {provider: 'fork', toolName: 'subagent_fork'}
           - id: 'tool-ask-user'
             name: '@deepseek-ai/dsh-tool-ask-user'
           - id: 'tool-todo'

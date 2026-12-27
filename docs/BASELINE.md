@@ -319,3 +319,11 @@
   - 日档仍由 `memory_fs`/日档文件独立保存，夜梦只接受模型经 `memory_dream_journal` 写出的六阶段产出。
 - 22 号历史文件里的复制内容需要单独清理（记忆根在工作区外，需用户终端或授权）。
 - 测试：全量 **188 项**通过。
+
+## 22. DSH 0.4.0-rc.1 适配（2026-12-27）
+
+- 运行版本核实：DSH 0.4.0-rc.1；插件 bundle 与宿主/两个预设行仍 active。
+- 重新生成 modes/base：standard 27 行 / cordis 26 行，dshVersion=0.4.0-rc.1；新增 progress-updates，移除旧 delegation 组及 workflow-ptc/tool-workflow。
+- 运行契约核对：agent/request（payload 注入 agent）、agent/pre-step、agent/created、session/event（turn/end reason 对象兼容）、sessionQuery、sessionTitle、systemPrompt、schedule、planMode、llm.stream。
+- 版本门槛：package.json engines.dsh=^0.4.0-rc.1；harnessVersion=>=0.4.0-rc.1。
+- 全量 219 项测试通过；cordis.patch.yml 由 npm run build 重生成。

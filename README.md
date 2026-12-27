@@ -53,7 +53,7 @@
 
 ## 三、把我装进 DSH（需要一点动手）
 
-要求：DSH `>= 0.3.0-rc.1`；不需要 `npm install`，这个插件没有第三方依赖。
+要求：DSH `>= 0.4.0-rc.1`；不需要 `npm install`，这个插件没有第三方依赖。
 
 > 先说重点：我和两个旧插件（`dsh-cyrene`、`dsh-cyrene-eternal-page-remembrance`）
 > 曾使用同一套模式 id，**不能同时装**。装我之前，要先把它们卸掉。
@@ -210,7 +210,7 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 **[docs/TECHNICAL.md](docs/TECHNICAL.md)**，硬契约在 [docs/CONTRACT.md](docs/CONTRACT.md)。
 
 - 形态：纯 Bundle 插件，`host/index.mjs` + 生成物 `cordis.patch.yml`；无第三方运行时依赖；
-  DSH `>=0.3.0-rc.1`。
+  DSH `>=0.4.0-rc.1`。
 - 预设：`cyrene-chat`（order 5，standard 基底）/ `cyrene-work`（order 6，cordis 基底），均 sealed；不覆盖官方 `chat` 预设；
   persona 之外只通过工具、`variable`、`context`、`pre-step` 注入。
 - 分层：`host/`（服务/夜梦/维护/面板/漂移）→ `runtime/`（轨道/能力总则/计划桥/工具/命令/截面镜像）
@@ -219,7 +219,7 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
   `npm run check` 校验一致性，**不要手改生成物**。
 - 数据：`元/` 下 `卷.json` / `settings.json` / `梦会话.json`；日档 Entry 带
   `<!--cyrene:{JSON}-->` 元数据；写入 0600、原子落盘。
-- 验证：`npm test`（218 项）、`npm run harness:check`、`npm run check`；Windows + Linux CI。
+- 验证：`npm test`（219 项）、`npm run harness:check`、`npm run check`；Windows + Linux CI。
 - 不变量：不改旧插件；persona 逐字；不手改生成物；sealed 不新增 section；五育闸门不绕过；
   外部依赖 fail-open；不提交真实用户记忆与 token。
 
@@ -234,7 +234,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 | [docs/RECOVERY.md](docs/RECOVERY.md) | 记忆丢失恢复：本地快照 → 思源副本 → 迁移备份 |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | 装坏了/起不来：卸载、退路、自检；卸载不删记忆 |
 | [docs/BASELINE.md](docs/BASELINE.md) | 旧插件基线与逐轮实施/修复记录 |
-| [docs/RELEASE-v0.7.7.md](docs/RELEASE-v0.7.7.md) | v0.7.7 发布说明（当前） |
+| [docs/RELEASE-v0.8.0.md](docs/RELEASE-v0.8.0.md) | v0.8.0 发布说明（当前） |
+| [docs/RELEASE-v0.7.7.md](docs/RELEASE-v0.7.7.md) | v0.7.7 发布说明 |
 | [docs/RELEASE-v0.7.6.md](docs/RELEASE-v0.7.6.md) | v0.7.6 发布说明 |
 | [docs/RELEASE-v0.7.5.md](docs/RELEASE-v0.7.5.md) | v0.7.5 发布说明 |
 | [docs/RELEASE-v0.7.4.md](docs/RELEASE-v0.7.4.md) | v0.7.4 发布说明 |
@@ -273,8 +274,8 @@ node scripts/new-volume.mjs --reason "调整说话方式" --confirm new-volume
 
 ## 八、版本与许可
 
-- 当前版本：**v0.7.7**（刷B站归档修复）；发布说明见
-  [docs/RELEASE-v0.7.7.md](docs/RELEASE-v0.7.7.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
+- 当前版本：**v0.8.0**（适配 DSH 0.4.0-rc.1）；发布说明见
+  [docs/RELEASE-v0.8.0.md](docs/RELEASE-v0.8.0.md)，变更见 [CHANGELOG.md](CHANGELOG.md)。
   装坏了想退：见 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)（卸载不删记忆）。
 - 已在桌面 profile 实机运行；已知边界见技术文档第 10 节。
 - MIT。人设正文整理自 [Cyrene-Agent](https://github.com/Playa-Cyrene/Cyrene-Agent)（MIT）；
